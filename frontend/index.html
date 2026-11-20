@@ -13,7 +13,7 @@
       <h1>Speech to text</h1>
       <p>Stream a recording and follow its transcript as speech is processed.</p>
     </header>
-    <section aria-labelledby="audio-heading">
+    <section class="audio-panel" aria-labelledby="audio-heading">
       <h2 id="audio-heading">Audio recording</h2>
       <label for="audio-file">Choose a WAV file</label>
       <p id="format-help">Use 16 kHz mono, 16-bit Linear PCM WAV.</p>
@@ -27,31 +27,39 @@
       <div class="controls">
         <button id="start" disabled>Start transcription</button>
         <button id="stop" class="secondary" disabled>Stop</button>
+        <button id="reset" class="secondary" disabled>Reset audio</button>
       </div>
       <label for="progress">Audio sent</label>
       <progress id="progress" value="0" max="1"></progress>
       <p id="progress-text">0.00 seconds sent</p>
     </section>
-    <section aria-labelledby="transcript-heading">
+    <section class="transcript-panel" aria-labelledby="transcript-heading">
       <h2 id="transcript-heading">Live transcript</h2>
-      <p id="transcript" dir="auto" role="log" aria-live="polite">Your transcript will appear here.</p>
+      <p id="transcript" dir="auto" role="log" aria-live="polite" tabindex="0" aria-label="Recognized transcript">Your transcript will appear here.</p>
       <h3>Transcription timing</h3>
-      <p class="note">Measured from when audio starts sending, rather than when you click Start.</p>
       <dl class="metrics timing">
         <div>
-          <dt>Time to first text<span>Until the first recognized words arrive.</span></dt>
-          <dd id="first-text">Waiting for text</dd>
+          <dt class="metric-tip">
+            <button type="button" class="metric-label" aria-describedby="first-text-help">First text <span aria-hidden="true">ⓘ</span></button>
+            <span class="metric-tooltip" id="first-text-help" role="tooltip">Time from the first audio send until the first recognized words arrive.</span>
+          </dt>
+          <dd id="first-text">—</dd>
         </div>
         <div class="total-time">
-          <dt>Total time to final transcript<span>From the first audio send until the complete transcript arrives. Includes audio sending and the extra wait below.</span></dt>
-          <dd id="total-time">Available when complete</dd>
+          <dt class="metric-tip">
+            <button type="button" class="metric-label" aria-describedby="total-time-help">Total time <span aria-hidden="true">ⓘ</span></button>
+            <span class="metric-tooltip" id="total-time-help" role="tooltip">Time from the first audio send until the final transcript arrives. Includes audio sending and the final wait. Do not add the other timings to this value.</span>
+          </dt>
+          <dd id="total-time">—</dd>
         </div>
         <div>
-          <dt>Extra wait after audio ends<span>From finishing audio sending until the complete transcript arrives.</span></dt>
-          <dd id="finalization">Available when complete</dd>
+          <dt class="metric-tip">
+            <button type="button" class="metric-label" aria-describedby="finalization-help">Final wait <span aria-hidden="true">ⓘ</span></button>
+            <span class="metric-tooltip" id="finalization-help" role="tooltip">Extra waiting time after audio sending finishes, until the final transcript arrives.</span>
+          </dt>
+          <dd id="finalization">—</dd>
         </div>
       </dl>
-      <p class="note">These timings overlap. Do not add them together.</p>
       <details class="processing-details">
         <summary>Processing details</summary>
         <dl class="metrics">
