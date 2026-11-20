@@ -43,11 +43,15 @@ async def stream_transcription(websocket: WebSocket):
         buffer = bytearray()
         queued_bytes = 0
 
-        def submit(pcm):
+        async def submit(pcm, wait_for_space=False):
             nonlocal queued_bytes
             start = queued_bytes / BYTES_PER_SECOND
             queued_bytes += len(pcm)
-            enqueue((pcm, start, queued_bytes / BYTES_PER_SECOND, time.perf_counter()))
+            item = (pcm, start, queued_bytes / BYTES_PER_SECOND, time.perf_counter())
+            if wait_for_space:
+                await queue.put(item)
+            else:
+                enqueue(item)
 
         while True:
             message = await websocket.receive()
@@ -68,7 +72,7 @@ async def stream_transcription(websocket: WebSocket):
                     raise StreamError("This prototype limits each stream to 600 seconds.")
                 buffer.extend(chunk)
                 while len(buffer) >= WINDOW_BYTES:
-                    submit(bytes(buffer[:WINDOW_BYTES]))
+                    await submit(bytes(buffer[:WINDOW_BYTES]))
                     del buffer[:WINDOW_BYTES]
                 await send({
                     "type": "audio_received",
@@ -78,7 +82,7 @@ async def stream_transcription(websocket: WebSocket):
             elif message.get("text") == "end":
                 end_received_at = time.perf_counter()
                 if buffer:
-                    submit(bytes(buffer))
+                    await submit(bytes(buffer), wait_for_space=True)
                 # Waiting for space is safe here: all audio has already arrived.
                 await queue.put(None)
                 return True

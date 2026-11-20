@@ -1,5 +1,9 @@
 # Tetherfi CPU Speech-to-Text Prototype
 
+Project documents: [Architecture and scaling diagrams](docs/architecture.md) · [Alternative CPU ASR research](docs/alternative_asr.md) · [Capacity estimates](docs/capacity_estimates.md) · [Reliability checks](docs/reliability.md).
+
+The consolidated [project report](docs/report.md) summarizes implementation, measured results, reliability, limitations, and explicitly provisional sizing. It currently flags English/Mandarin quantitative accuracy and the personal video as outstanding.
+
 Work in progress: a multilingual speech-to-text application using Qwen3-ASR on CPU, with a separate Python backend and C++ inference service.
 
 ## Current status
@@ -12,7 +16,7 @@ Work in progress: a multilingual speech-to-text application using Qwen3-ASR on C
 - Browser UI supports validated WAV selection, Start/Stop, paced 100 ms PCM chunks, live transcript display, sending progress, and latency metrics. Browser transcription completed for English, Mandarin, and a synthetic Indonesian sample.
 - Python PCM-to-WAV client successfully calls the C++ transcription endpoint.
 
-Longer Mandarin/Indonesian progressive demos, broader accuracy evaluation, resource monitoring, concurrency tests, sizing estimates, and the final report remain to be completed. This is not yet a complete assignment submission.
+Repeated longer Mandarin/Indonesian progressive demos, CPU/RSS monitoring, one/two-call measurements, provisional sizing, and live reliability checks are complete. English/Mandarin reference-based accuracy, final reproducibility review, and the candidate's personal presentation video remain outstanding. The report explicitly documents variable latency and Indonesian recognition errors.
 
 ## Components
 
@@ -64,7 +68,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-python -m pip install numpy qwen-asr gguf fastapi "uvicorn[standard]" httpx
+python -m pip install numpy qwen-asr gguf fastapi "uvicorn[standard]" httpx psutil
 ```
 
 These are the initial setup commands, not a dependency lock file. Reproducible dependency versions will be recorded as the implementation stabilizes.
@@ -217,6 +221,34 @@ Results, normalization rules, and edit details are saved in `results/indonesian_
 | Browser, four-second windows | 20.00% | 20.00% |
 
 The normalized whole-file result has one substitution in 15 reference words (`medium` to `medyoeng`). The windowed result has three word edits, including the split rendering of `kilogram`. These are comparisons with a published reference on one synthetic clip, not general language-accuracy estimates. The different scores do not by themselves prove that window boundaries caused the additional errors.
+
+### Longer progressive-demo fixtures
+
+To generate longer clips from the existing prepared Mandarin and Indonesian WAV files:
+
+```powershell
+python -m backend.prepare_demo_audio
+```
+
+This repeats each original five times, separated by 250 ms of silence, without changing the originals. Outputs are `samples/demo_mandarin_repeated_16k.wav` (approximately 22.02 seconds) and `samples/demo_indonesian_repeated_16k.wav` (approximately 21.55 seconds). Select either file in the browser to test whether transcript segments appear before sending finishes. Their descriptions are in `evaluation/demo_audio.json`. These are deliberately repeated demo fixtures, not new independent speech recordings or additional accuracy samples. The Indonesian speech remains synthetic. Progressive browser validation of these longer fixtures is pending.
+
+Subsequent browser runs completed with first-text/finalization times of 7.11/2.63 seconds for repeated Mandarin and 7.98/5.44 seconds for repeated Indonesian. The Indonesian transcript included unrelated English text and other errors; these runs demonstrate delivery, not reliable accuracy. A later paced Indonesian run sent audio in 21.56 seconds but failed with a full ASR queue before any transcript was received. This is retained as a performance limitation. The final short window now waits for queue space after `end`, rather than being rejected merely because the bounded queue is temporarily full. Overload during live audio reception still produces an error. Four protocol tests passed, including a slow-worker/full-queue finalization check; the updated live run remains to be checked.
+
+### CPU, memory, latency, and load measurements
+
+With the C++ model service and Uvicorn running, close other transcription sessions and run:
+
+```powershell
+python -m backend.benchmark --audio samples/english_16k.wav --streams 1
+```
+
+The script saves timestamped JSON under `results/`, including hardware, per-stream transcripts/errors/latencies, and approximate 0.5-second CPU/RSS samples. It performs actual paced inference and no automatic warm-up. Repeat with `--streams 2` and higher counts only after inspecting the preceding result. The default per-stream timeout is 180 seconds. Failed streams remain in the result rather than being excluded.
+
+System CPU includes other applications. ASR/backend CPU is normalized across logical CPUs, so 100% means the whole machine. Application RSS is summed over detected server/backend processes, may count shared pages more than once, and excludes the load generator. Sampled peaks may miss brief spikes. Processes must be locally readable; the model server's actual thread count must be recorded from its launch command. Do not interpret successful completion alone as sustainable real-time capacity: inspect queue growth, first-text/finalization latency, and resource usage as well.
+
+The post-fix repeated Indonesian diagnostic completed but had first text at 33.18 seconds and finalization at 29.71 seconds; its first ASR request took 29.26 seconds. Unrelated English output recurred in segment 2. The supplied observations are preserved in `results/indonesian_stream_diagnostic.json`; they were not instrumented CPU/memory measurements.
+
+The recorded one- and two-stream measurements and the required 50/100/200/500/1,000-leg estimate table are explained in [capacity estimates](docs/capacity_estimates.md). Rebuild the table with `python -m backend.estimate_capacity`; machine-readable assumptions and estimates are saved in `results/capacity_estimates.json`. These are unvalidated elapsed-throughput resource budgets, not demonstrated real-time call capacity. They assume ideal scaling and CPU equivalence that still require testing.
 
 ### Sources
 

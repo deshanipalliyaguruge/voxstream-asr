@@ -1,0 +1,1919 @@
+{
+  "measurement_type": "actual local measurement",
+  "recorded_at_utc": "2026-11-20T11:54:20.734204+00:00",
+  "hardware": {
+    "cpu": "Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz",
+    "physical_cores": 2,
+    "logical_cpus": 4,
+    "ram_gib": 7.75,
+    "os": "Windows-11-10.0.26200-SP0"
+  },
+  "configuration": {
+    "audio": "samples/english_16k.wav",
+    "audio_seconds": 15.05125,
+    "streams": 2,
+    "delivery_chunk_ms": 100,
+    "timeout_seconds": 180,
+    "runtime": "qwen3-asr.cpp CPU server",
+    "model": "Qwen3-ASR-0.6B Q8 GGUF",
+    "server_threads": "Configured externally; record the actual server launch command.",
+    "warmup": "No automatic warm-up; existing server state is preserved."
+  },
+  "monitored_processes": [
+    {
+      "pid": 13216,
+      "role": "asr"
+    },
+    {
+      "pid": 23208,
+      "role": "backend"
+    },
+    {
+      "pid": 28548,
+      "role": "backend"
+    }
+  ],
+  "measurement_notes": "Approximate 0.5-second samples across the entire run including finalization. System CPU includes other applications. Application CPU is normalized to all logical CPUs (100% = entire machine). Application memory sums process RSS and may double-count shared pages; this is not unique physical memory or committed memory. Process selection is captured at startup. Sampling peaks may miss shorter spikes. The load generator is excluded from application RSS but contributes to system CPU.",
+  "summary": {
+    "successful_streams": 2,
+    "failed_streams": 0,
+    "system_cpu_sample_mean_percent": 79.1,
+    "system_cpu_sample_peak_percent": 100.0,
+    "application_cpu_sample_peak_machine_percent": 56.9,
+    "application_rss_sample_peak_mib": 1050.0,
+    "asr_rss_sample_peak_mib": 1030.0,
+    "resource_sampling_incomplete": false
+  },
+  "streams": [
+    {
+      "stream": 1,
+      "success": true,
+      "events": [
+        {
+          "type": "transcript",
+          "segment": 1,
+          "text": "Hmm. Oh yeah, yeah. He wasn't even that big when.",
+          "audio_start_seconds": 0.0,
+          "audio_end_seconds": 4.0,
+          "queue_wait_ms": 1.6,
+          "asr_request_ms": 27351.4,
+          "first_text_ms": 31548.5,
+          "client_elapsed_seconds": 31.551
+        },
+        {
+          "type": "transcript",
+          "segment": 2,
+          "text": "I started listening to him, but and his solo music.",
+          "audio_start_seconds": 4.0,
+          "audio_end_seconds": 8.0,
+          "queue_wait_ms": 23492.8,
+          "asr_request_ms": 9396.1,
+          "first_text_ms": 31548.5,
+          "client_elapsed_seconds": 40.947
+        },
+        {
+          "type": "transcript",
+          "segment": 3,
+          "text": "Didn't do overly well, but he did.",
+          "audio_start_seconds": 8.0,
+          "audio_end_seconds": 12.0,
+          "queue_wait_ms": 29029.5,
+          "asr_request_ms": 7692.9,
+          "first_text_ms": 31548.5,
+          "client_elapsed_seconds": 48.64
+        },
+        {
+          "type": "transcript",
+          "segment": 4,
+          "text": "Very well when he started writing for other people.",
+          "audio_start_seconds": 12.0,
+          "audio_end_seconds": 15.05125,
+          "queue_wait_ms": 33587.0,
+          "asr_request_ms": 7935.3,
+          "first_text_ms": 31548.5,
+          "client_elapsed_seconds": 56.576
+        },
+        {
+          "type": "complete",
+          "text": "Hmm. Oh yeah, yeah. He wasn't even that big when. I started listening to him, but and his solo music. Didn't do overly well, but he did. Very well when he started writing for other people.",
+          "audio_seconds": 15.05125,
+          "first_text_ms": 31548.5,
+          "finalization_ms": 41522.7,
+          "client_elapsed_seconds": 56.576
+        }
+      ],
+      "configuration": {
+        "type": "ready",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width": 2,
+        "window_seconds": 4.0
+      },
+      "sending_seconds": 15.052,
+      "client_first_text_ms": 31550.8,
+      "client_finalization_ms": 41523.7,
+      "client_total_seconds": 56.576,
+      "text": "Hmm. Oh yeah, yeah. He wasn't even that big when. I started listening to him, but and his solo music. Didn't do overly well, but he did. Very well when he started writing for other people."
+    },
+    {
+      "stream": 2,
+      "success": true,
+      "events": [
+        {
+          "type": "transcript",
+          "segment": 1,
+          "text": "Hmm. Oh yeah, yeah. He wasn't even that big when.",
+          "audio_start_seconds": 0.0,
+          "audio_end_seconds": 4.0,
+          "queue_wait_ms": 0.3,
+          "asr_request_ms": 19293.4,
+          "first_text_ms": 23199.7,
+          "client_elapsed_seconds": 23.201
+        },
+        {
+          "type": "transcript",
+          "segment": 2,
+          "text": "I started listening to him, but and his solo music.",
+          "audio_start_seconds": 4.0,
+          "audio_end_seconds": 8.0,
+          "queue_wait_ms": 15143.7,
+          "asr_request_ms": 11942.9,
+          "first_text_ms": 23199.7,
+          "client_elapsed_seconds": 35.144
+        },
+        {
+          "type": "transcript",
+          "segment": 3,
+          "text": "Didn't do overly well, but he did.",
+          "audio_start_seconds": 8.0,
+          "audio_end_seconds": 12.0,
+          "queue_wait_ms": 23228.5,
+          "asr_request_ms": 9923.8,
+          "first_text_ms": 23199.7,
+          "client_elapsed_seconds": 45.068
+        },
+        {
+          "type": "transcript",
+          "segment": 4,
+          "text": "Very well when he started writing for other people.",
+          "audio_start_seconds": 12.0,
+          "audio_end_seconds": 15.05125,
+          "queue_wait_ms": 30015.3,
+          "asr_request_ms": 8465.3,
+          "first_text_ms": 23199.7,
+          "client_elapsed_seconds": 53.534
+        },
+        {
+          "type": "complete",
+          "text": "Hmm. Oh yeah, yeah. He wasn't even that big when. I started listening to him, but and his solo music. Didn't do overly well, but he did. Very well when he started writing for other people.",
+          "audio_seconds": 15.05125,
+          "first_text_ms": 23199.7,
+          "finalization_ms": 38481.2,
+          "client_elapsed_seconds": 53.534
+        }
+      ],
+      "configuration": {
+        "type": "ready",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width": 2,
+        "window_seconds": 4.0
+      },
+      "sending_seconds": 15.051,
+      "client_first_text_ms": 23200.7,
+      "client_finalization_ms": 38482.8,
+      "client_total_seconds": 53.534,
+      "text": "Hmm. Oh yeah, yeah. He wasn't even that big when. I started listening to him, but and his solo music. Didn't do overly well, but he did. Very well when he started writing for other people."
+    }
+  ],
+  "resource_samples": [
+    {
+      "elapsed_seconds": 0.518,
+      "system_cpu_percent": 27.3,
+      "available_ram_mib": 823.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 608.1953125,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 12.5546875,
+          "cpu_machine_percent": 1.525
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 1.029,
+      "system_cpu_percent": 25.4,
+      "available_ram_mib": 845.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 608.1953125,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 12.76953125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 1.529,
+      "system_cpu_percent": 14.0,
+      "available_ram_mib": 844.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 608.1953125,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 13.05078125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 2.03,
+      "system_cpu_percent": 17.6,
+      "available_ram_mib": 844.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 608.1953125,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 13.30078125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 2.53,
+      "system_cpu_percent": 7.8,
+      "available_ram_mib": 845.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 608.1953125,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 13.57421875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 3.043,
+      "system_cpu_percent": 23.9,
+      "available_ram_mib": 877.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 608.1953125,
+          "cpu_machine_percent": 0.75
+        },
+        "backend": {
+          "rss_mib": 13.8203125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 3.527,
+      "system_cpu_percent": 27.2,
+      "available_ram_mib": 884.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 608.1953125,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 14.55859375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 4.027,
+      "system_cpu_percent": 56.1,
+      "available_ram_mib": 873.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 608.1953125,
+          "cpu_machine_percent": 1.55
+        },
+        "backend": {
+          "rss_mib": 16.7890625,
+          "cpu_machine_percent": 3.125
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 4.547,
+      "system_cpu_percent": 37.1,
+      "available_ram_mib": 851.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 623.30078125,
+          "cpu_machine_percent": 6.825
+        },
+        "backend": {
+          "rss_mib": 21.73046875,
+          "cpu_machine_percent": 20.475
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 5.037,
+      "system_cpu_percent": 65.3,
+      "available_ram_mib": 843.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 631.6015625,
+          "cpu_machine_percent": 47.525
+        },
+        "backend": {
+          "rss_mib": 21.76171875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 5.536,
+      "system_cpu_percent": 74.6,
+      "available_ram_mib": 770.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 633.12890625,
+          "cpu_machine_percent": 41.4
+        },
+        "backend": {
+          "rss_mib": 21.77734375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 6.035,
+      "system_cpu_percent": 82.0,
+      "available_ram_mib": 590.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 649.3984375,
+          "cpu_machine_percent": 4.7
+        },
+        "backend": {
+          "rss_mib": 21.91015625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 6.541,
+      "system_cpu_percent": 98.5,
+      "available_ram_mib": 615.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 410.25,
+          "cpu_machine_percent": 6.825
+        },
+        "backend": {
+          "rss_mib": 22.00390625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 7.069,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 391.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 415.58984375,
+          "cpu_machine_percent": 3.125
+        },
+        "backend": {
+          "rss_mib": 22.109375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 7.863,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 391.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 321.59375,
+          "cpu_machine_percent": 2.5
+        },
+        "backend": {
+          "rss_mib": 22.12890625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 8.54,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 476.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 318.0546875,
+          "cpu_machine_percent": 5.0
+        },
+        "backend": {
+          "rss_mib": 22.3359375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 9.077,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 444.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 334.8125,
+          "cpu_machine_percent": 3.675
+        },
+        "backend": {
+          "rss_mib": 21.33203125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 9.79,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 605.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 375.4296875,
+          "cpu_machine_percent": 11.675
+        },
+        "backend": {
+          "rss_mib": 15.14453125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 10.633,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 653.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 394.56640625,
+          "cpu_machine_percent": 12.5
+        },
+        "backend": {
+          "rss_mib": 14.76953125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 11.171,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 587.6,
+      "roles": {
+        "asr": {
+          "rss_mib": 411.79296875,
+          "cpu_machine_percent": 6.95
+        },
+        "backend": {
+          "rss_mib": 14.7890625,
+          "cpu_machine_percent": 0.725
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 11.744,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 603.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 429.234375,
+          "cpu_machine_percent": 6.25
+        },
+        "backend": {
+          "rss_mib": 12.203125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 12.27,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 546.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 456.984375,
+          "cpu_machine_percent": 8.825
+        },
+        "backend": {
+          "rss_mib": 12.4921875,
+          "cpu_machine_percent": 0.75
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 12.772,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 532.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 478.03125,
+          "cpu_machine_percent": 8.6
+        },
+        "backend": {
+          "rss_mib": 11.1953125,
+          "cpu_machine_percent": 1.55
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 13.288,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 517.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 504.98828125,
+          "cpu_machine_percent": 5.3
+        },
+        "backend": {
+          "rss_mib": 11.19921875,
+          "cpu_machine_percent": 2.275
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 13.801,
+      "system_cpu_percent": 96.3,
+      "available_ram_mib": 449.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 525.640625,
+          "cpu_machine_percent": 4.55
+        },
+        "backend": {
+          "rss_mib": 11.09765625,
+          "cpu_machine_percent": 2.275
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 14.375,
+      "system_cpu_percent": 98.7,
+      "available_ram_mib": 485.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 546.0078125,
+          "cpu_machine_percent": 5.4
+        },
+        "backend": {
+          "rss_mib": 11.09765625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 14.876,
+      "system_cpu_percent": 89.2,
+      "available_ram_mib": 581.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 565.83984375,
+          "cpu_machine_percent": 4.7
+        },
+        "backend": {
+          "rss_mib": 11.1953125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 15.389,
+      "system_cpu_percent": 88.1,
+      "available_ram_mib": 638.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 583.875,
+          "cpu_machine_percent": 9.85
+        },
+        "backend": {
+          "rss_mib": 11.0234375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 15.932,
+      "system_cpu_percent": 98.6,
+      "available_ram_mib": 426.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 590.84765625,
+          "cpu_machine_percent": 6.825
+        },
+        "backend": {
+          "rss_mib": 11.0234375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 16.465,
+      "system_cpu_percent": 91.8,
+      "available_ram_mib": 460.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 657.7734375,
+          "cpu_machine_percent": 21.55
+        },
+        "backend": {
+          "rss_mib": 11.0234375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 16.967,
+      "system_cpu_percent": 82.6,
+      "available_ram_mib": 607.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 624.4765625,
+          "cpu_machine_percent": 7.025
+        },
+        "backend": {
+          "rss_mib": 11.02734375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 17.47,
+      "system_cpu_percent": 33.3,
+      "available_ram_mib": 843.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 651.7265625,
+          "cpu_machine_percent": 0.775
+        },
+        "backend": {
+          "rss_mib": 11.02734375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 17.982,
+      "system_cpu_percent": 24.6,
+      "available_ram_mib": 821.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 686.3515625,
+          "cpu_machine_percent": 3.025
+        },
+        "backend": {
+          "rss_mib": 11.03125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 18.497,
+      "system_cpu_percent": 27.6,
+      "available_ram_mib": 771.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 715.9765625,
+          "cpu_machine_percent": 1.525
+        },
+        "backend": {
+          "rss_mib": 11.03125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 19.012,
+      "system_cpu_percent": 37.7,
+      "available_ram_mib": 755.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 745.3515625,
+          "cpu_machine_percent": 2.275
+        },
+        "backend": {
+          "rss_mib": 11.03515625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 19.527,
+      "system_cpu_percent": 43.1,
+      "available_ram_mib": 835.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 777.2890625,
+          "cpu_machine_percent": 2.275
+        },
+        "backend": {
+          "rss_mib": 11.03515625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 20.028,
+      "system_cpu_percent": 36.4,
+      "available_ram_mib": 830.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 803.8515625,
+          "cpu_machine_percent": 2.35
+        },
+        "backend": {
+          "rss_mib": 11.109375,
+          "cpu_machine_percent": 0.775
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 20.542,
+      "system_cpu_percent": 38.0,
+      "available_ram_mib": 810.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 817.83984375,
+          "cpu_machine_percent": 3.025
+        },
+        "backend": {
+          "rss_mib": 11.12890625,
+          "cpu_machine_percent": 0.75
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 21.057,
+      "system_cpu_percent": 59.3,
+      "available_ram_mib": 853.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 841.08984375,
+          "cpu_machine_percent": 0.75
+        },
+        "backend": {
+          "rss_mib": 11.12890625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 21.57,
+      "system_cpu_percent": 18.2,
+      "available_ram_mib": 825.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 856.90234375,
+          "cpu_machine_percent": 2.35
+        },
+        "backend": {
+          "rss_mib": 11.13671875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 22.084,
+      "system_cpu_percent": 46.3,
+      "available_ram_mib": 845.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 887.65234375,
+          "cpu_machine_percent": 5.3
+        },
+        "backend": {
+          "rss_mib": 11.13671875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 22.598,
+      "system_cpu_percent": 43.3,
+      "available_ram_mib": 822.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 906.078125,
+          "cpu_machine_percent": 29.575
+        },
+        "backend": {
+          "rss_mib": 11.125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 23.1,
+      "system_cpu_percent": 76.2,
+      "available_ram_mib": 851.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 907.73828125,
+          "cpu_machine_percent": 46.1
+        },
+        "backend": {
+          "rss_mib": 11.125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 23.603,
+      "system_cpu_percent": 62.8,
+      "available_ram_mib": 803.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 932.26171875,
+          "cpu_machine_percent": 28.775
+        },
+        "backend": {
+          "rss_mib": 19.20703125,
+          "cpu_machine_percent": 15.15
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 24.116,
+      "system_cpu_percent": 65.7,
+      "available_ram_mib": 813.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 937.6171875,
+          "cpu_machine_percent": 7.8
+        },
+        "backend": {
+          "rss_mib": 19.20703125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 24.62,
+      "system_cpu_percent": 74.8,
+      "available_ram_mib": 850.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 938.4375,
+          "cpu_machine_percent": 44.0
+        },
+        "backend": {
+          "rss_mib": 19.1953125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 25.132,
+      "system_cpu_percent": 34.6,
+      "available_ram_mib": 868.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 940.04296875,
+          "cpu_machine_percent": 1.55
+        },
+        "backend": {
+          "rss_mib": 19.1953125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 25.645,
+      "system_cpu_percent": 10.6,
+      "available_ram_mib": 856.6,
+      "roles": {
+        "asr": {
+          "rss_mib": 943.37890625,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 19.1953125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 26.154,
+      "system_cpu_percent": 49.2,
+      "available_ram_mib": 929.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 967.5859375,
+          "cpu_machine_percent": 13.625
+        },
+        "backend": {
+          "rss_mib": 19.1953125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 26.667,
+      "system_cpu_percent": 55.6,
+      "available_ram_mib": 880.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 977.890625,
+          "cpu_machine_percent": 3.8
+        },
+        "backend": {
+          "rss_mib": 19.1953125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 27.181,
+      "system_cpu_percent": 34.6,
+      "available_ram_mib": 865.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 982.49609375,
+          "cpu_machine_percent": 2.35
+        },
+        "backend": {
+          "rss_mib": 19.1953125,
+          "cpu_machine_percent": 0.775
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 27.683,
+      "system_cpu_percent": 47.1,
+      "available_ram_mib": 855.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 992.953125,
+          "cpu_machine_percent": 9.075
+        },
+        "backend": {
+          "rss_mib": 19.1953125,
+          "cpu_machine_percent": 1.525
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 28.186,
+      "system_cpu_percent": 32.8,
+      "available_ram_mib": 846.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1003.1953125,
+          "cpu_machine_percent": 6.25
+        },
+        "backend": {
+          "rss_mib": 19.1953125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 28.702,
+      "system_cpu_percent": 77.8,
+      "available_ram_mib": 801.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.984375,
+          "cpu_machine_percent": 9.075
+        },
+        "backend": {
+          "rss_mib": 19.1875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 29.216,
+      "system_cpu_percent": 73.7,
+      "available_ram_mib": 860.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1020.6171875,
+          "cpu_machine_percent": 31.85
+        },
+        "backend": {
+          "rss_mib": 19.1875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 29.722,
+      "system_cpu_percent": 83.8,
+      "available_ram_mib": 828.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 1024.19140625,
+          "cpu_machine_percent": 45.3
+        },
+        "backend": {
+          "rss_mib": 19.1875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 30.237,
+      "system_cpu_percent": 85.4,
+      "available_ram_mib": 807.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.8046875,
+          "cpu_machine_percent": 45.425
+        },
+        "backend": {
+          "rss_mib": 19.1875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 30.739,
+      "system_cpu_percent": 93.8,
+      "available_ram_mib": 794.6,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.19921875,
+          "cpu_machine_percent": 32.8
+        },
+        "backend": {
+          "rss_mib": 19.1875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 31.245,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 786.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1030.01171875,
+          "cpu_machine_percent": 28.075
+        },
+        "backend": {
+          "rss_mib": 19.14453125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 31.747,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 796.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.13671875,
+          "cpu_machine_percent": 37.5
+        },
+        "backend": {
+          "rss_mib": 19.83203125,
+          "cpu_machine_percent": 9.375
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 32.262,
+      "system_cpu_percent": 85.7,
+      "available_ram_mib": 813.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.79296875,
+          "cpu_machine_percent": 46.175
+        },
+        "backend": {
+          "rss_mib": 20.06640625,
+          "cpu_machine_percent": 9.075
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 32.778,
+      "system_cpu_percent": 87.2,
+      "available_ram_mib": 850.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.828125,
+          "cpu_machine_percent": 46.925
+        },
+        "backend": {
+          "rss_mib": 20.06640625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 33.294,
+      "system_cpu_percent": 77.4,
+      "available_ram_mib": 844.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 1022.9375,
+          "cpu_machine_percent": 47.775
+        },
+        "backend": {
+          "rss_mib": 20.06640625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 33.814,
+      "system_cpu_percent": 98.5,
+      "available_ram_mib": 827.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1025.92578125,
+          "cpu_machine_percent": 37.85
+        },
+        "backend": {
+          "rss_mib": 20.06640625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 34.35,
+      "system_cpu_percent": 98.5,
+      "available_ram_mib": 825.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.01953125,
+          "cpu_machine_percent": 42.675
+        },
+        "backend": {
+          "rss_mib": 19.94921875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 34.863,
+      "system_cpu_percent": 94.8,
+      "available_ram_mib": 838.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.89453125,
+          "cpu_machine_percent": 42.4
+        },
+        "backend": {
+          "rss_mib": 19.94921875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 35.365,
+      "system_cpu_percent": 88.5,
+      "available_ram_mib": 859.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.8828125,
+          "cpu_machine_percent": 39.05
+        },
+        "backend": {
+          "rss_mib": 20.03125,
+          "cpu_machine_percent": 9.375
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 35.873,
+      "system_cpu_percent": 94.8,
+      "available_ram_mib": 830.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.5390625,
+          "cpu_machine_percent": 39.45
+        },
+        "backend": {
+          "rss_mib": 20.37109375,
+          "cpu_machine_percent": 9.1
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 36.386,
+      "system_cpu_percent": 92.6,
+      "available_ram_mib": 761.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.57421875,
+          "cpu_machine_percent": 45.425
+        },
+        "backend": {
+          "rss_mib": 20.37890625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 36.91,
+      "system_cpu_percent": 94.7,
+      "available_ram_mib": 755.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.11328125,
+          "cpu_machine_percent": 37.85
+        },
+        "backend": {
+          "rss_mib": 20.37890625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 37.429,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 762.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 1024.33984375,
+          "cpu_machine_percent": 45.5
+        },
+        "backend": {
+          "rss_mib": 20.12109375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 37.937,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 654.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1026.640625,
+          "cpu_machine_percent": 33.3
+        },
+        "backend": {
+          "rss_mib": 20.12109375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 38.493,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 561.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.8671875,
+          "cpu_machine_percent": 22.85
+        },
+        "backend": {
+          "rss_mib": 20.12109375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 39.011,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 514.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.875,
+          "cpu_machine_percent": 6.825
+        },
+        "backend": {
+          "rss_mib": 20.12109375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 39.522,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 495.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.796875,
+          "cpu_machine_percent": 14.375
+        },
+        "backend": {
+          "rss_mib": 20.12109375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 40.035,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 502.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.1328125,
+          "cpu_machine_percent": 11.35
+        },
+        "backend": {
+          "rss_mib": 20.12890625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 40.548,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 549.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.6640625,
+          "cpu_machine_percent": 34.9
+        },
+        "backend": {
+          "rss_mib": 20.19921875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 41.063,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 569.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.84375,
+          "cpu_machine_percent": 28.0
+        },
+        "backend": {
+          "rss_mib": 17.58984375,
+          "cpu_machine_percent": 4.55
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 41.599,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 577.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.140625,
+          "cpu_machine_percent": 42.675
+        },
+        "backend": {
+          "rss_mib": 18.54296875,
+          "cpu_machine_percent": 12.5
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 42.143,
+      "system_cpu_percent": 99.3,
+      "available_ram_mib": 625.6,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.25390625,
+          "cpu_machine_percent": 30.0
+        },
+        "backend": {
+          "rss_mib": 17.17578125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 42.651,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 683.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1018.23828125,
+          "cpu_machine_percent": 28.775
+        },
+        "backend": {
+          "rss_mib": 17.1796875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 43.173,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 757.6,
+      "roles": {
+        "asr": {
+          "rss_mib": 1022.26171875,
+          "cpu_machine_percent": 46.275
+        },
+        "backend": {
+          "rss_mib": 17.1796875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 43.696,
+      "system_cpu_percent": 98.5,
+      "available_ram_mib": 768.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 1025.46484375,
+          "cpu_machine_percent": 43.9
+        },
+        "backend": {
+          "rss_mib": 17.1796875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 44.198,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 813.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.5078125,
+          "cpu_machine_percent": 42.4
+        },
+        "backend": {
+          "rss_mib": 17.1796875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 44.711,
+      "system_cpu_percent": 98.4,
+      "available_ram_mib": 860.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.3046875,
+          "cpu_machine_percent": 39.85
+        },
+        "backend": {
+          "rss_mib": 17.1796875,
+          "cpu_machine_percent": 0.775
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 45.209,
+      "system_cpu_percent": 98.5,
+      "available_ram_mib": 879.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.71875,
+          "cpu_machine_percent": 33.6
+        },
+        "backend": {
+          "rss_mib": 17.69921875,
+          "cpu_machine_percent": 5.475
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 45.714,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 892.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.26171875,
+          "cpu_machine_percent": 44.0
+        },
+        "backend": {
+          "rss_mib": 18.4609375,
+          "cpu_machine_percent": 12.9
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 46.228,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 945.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.296875,
+          "cpu_machine_percent": 45.3
+        },
+        "backend": {
+          "rss_mib": 18.4609375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 46.744,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 960.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.21875,
+          "cpu_machine_percent": 45.425
+        },
+        "backend": {
+          "rss_mib": 18.4609375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 47.258,
+      "system_cpu_percent": 98.4,
+      "available_ram_mib": 952.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 1024.47265625,
+          "cpu_machine_percent": 44.75
+        },
+        "backend": {
+          "rss_mib": 18.4609375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 47.768,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 988.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.6953125,
+          "cpu_machine_percent": 46.925
+        },
+        "backend": {
+          "rss_mib": 18.4609375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 48.284,
+      "system_cpu_percent": 99.3,
+      "available_ram_mib": 1002.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.27734375,
+          "cpu_machine_percent": 36.325
+        },
+        "backend": {
+          "rss_mib": 18.4609375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 48.799,
+      "system_cpu_percent": 86.6,
+      "available_ram_mib": 981.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.609375,
+          "cpu_machine_percent": 45.5
+        },
+        "backend": {
+          "rss_mib": 18.8203125,
+          "cpu_machine_percent": 6.075
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 49.319,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 945.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.1640625,
+          "cpu_machine_percent": 35.575
+        },
+        "backend": {
+          "rss_mib": 19.34375,
+          "cpu_machine_percent": 14.375
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 49.849,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 893.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1018.8125,
+          "cpu_machine_percent": 39.0
+        },
+        "backend": {
+          "rss_mib": 19.34375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 50.379,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 865.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 1022.09765625,
+          "cpu_machine_percent": 42.675
+        },
+        "backend": {
+          "rss_mib": 19.34375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 50.898,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 843.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 1025.20703125,
+          "cpu_machine_percent": 37.85
+        },
+        "backend": {
+          "rss_mib": 19.34765625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 51.441,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 754.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.12109375,
+          "cpu_machine_percent": 22.15
+        },
+        "backend": {
+          "rss_mib": 19.34765625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 52.02,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 715.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.12109375,
+          "cpu_machine_percent": 0.7
+        },
+        "backend": {
+          "rss_mib": 19.34765625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 52.626,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 697.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.33984375,
+          "cpu_machine_percent": 6.4
+        },
+        "backend": {
+          "rss_mib": 19.34765625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 53.15,
+      "system_cpu_percent": 99.3,
+      "available_ram_mib": 677.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.87109375,
+          "cpu_machine_percent": 29.275
+        },
+        "backend": {
+          "rss_mib": 19.3515625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 53.67,
+      "system_cpu_percent": 98.5,
+      "available_ram_mib": 734.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.06640625,
+          "cpu_machine_percent": 45.5
+        },
+        "backend": {
+          "rss_mib": 19.9609375,
+          "cpu_machine_percent": 0.75
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 54.185,
+      "system_cpu_percent": 97.0,
+      "available_ram_mib": 744.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.203125,
+          "cpu_machine_percent": 45.425
+        },
+        "backend": {
+          "rss_mib": 19.94140625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 54.699,
+      "system_cpu_percent": 97.7,
+      "available_ram_mib": 767.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 1019.30859375,
+          "cpu_machine_percent": 42.4
+        },
+        "backend": {
+          "rss_mib": 19.76953125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 55.215,
+      "system_cpu_percent": 98.5,
+      "available_ram_mib": 808.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1022.59765625,
+          "cpu_machine_percent": 40.2
+        },
+        "backend": {
+          "rss_mib": 19.76953125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 55.738,
+      "system_cpu_percent": 94.9,
+      "available_ram_mib": 835.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 1025.8984375,
+          "cpu_machine_percent": 43.15
+        },
+        "backend": {
+          "rss_mib": 19.7734375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 56.266,
+      "system_cpu_percent": 99.3,
+      "available_ram_mib": 863.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.51171875,
+          "cpu_machine_percent": 40.45
+        },
+        "backend": {
+          "rss_mib": 18.90234375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 56.602,
+      "system_cpu_percent": 100.0,
+      "available_ram_mib": 872.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.29296875,
+          "cpu_machine_percent": 36.925
+        },
+        "backend": {
+          "rss_mib": 19.01953125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    }
+  ]
+}

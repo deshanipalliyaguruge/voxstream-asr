@@ -1,5 +1,7 @@
 """Protocol checks with mocked inference; no model or servers required."""
 
+import asyncio
+import threading
 import unittest
 from unittest.mock import patch
 
@@ -10,6 +12,74 @@ from backend.main import app
 
 
 class StreamingTests(unittest.TestCase):
+    def test_live_overload_reports_error(self):
+        entered = threading.Event()
+
+        async def slow_model(pcm):
+            entered.set()
+            await asyncio.Event().wait()
+
+        with patch("backend.streaming.WINDOW_BYTES", 3200), patch(
+            "backend.streaming.MAX_PENDING_WINDOWS", 1
+        ), patch("backend.streaming.transcribe_pcm", slow_model), TestClient(app) as client:
+            with client.websocket_connect("/ws/transcribe") as socket:
+                socket.receive_json()
+                socket.send_bytes(bytes(3200))
+                self.assertEqual(socket.receive_json()["type"], "audio_received")
+                self.assertTrue(entered.wait(3))
+                socket.send_bytes(bytes(3200))
+                self.assertEqual(socket.receive_json()["type"], "audio_received")
+                socket.send_bytes(bytes(3200))
+                event = socket.receive_json()
+                self.assertEqual(event["type"], "error")
+                self.assertIn("queue is full", event["message"])
+
+    def test_disconnect_cancels_python_worker(self):
+        entered = threading.Event()
+        cancelled = threading.Event()
+
+        async def slow_model(pcm):
+            entered.set()
+            try:
+                await asyncio.Event().wait()
+            finally:
+                cancelled.set()
+
+        with patch("backend.streaming.WINDOW_BYTES", 3200), patch(
+            "backend.streaming.transcribe_pcm", slow_model
+        ), TestClient(app) as client:
+            with client.websocket_connect("/ws/transcribe") as socket:
+                socket.receive_json()
+                socket.send_bytes(bytes(3200))
+                self.assertEqual(socket.receive_json()["type"], "audio_received")
+                self.assertTrue(entered.wait(3))
+            self.assertTrue(cancelled.wait(3))
+
+    def test_final_remainder_waits_when_queue_is_full(self):
+        calls = []
+
+        async def recognize(pcm):
+            calls.append(len(pcm))
+            # Hold the first request while another window fills the queue.
+            await asyncio.sleep(0.2)
+            return "sample"
+
+        with patch("backend.streaming.WINDOW_BYTES", 3200), patch(
+            "backend.streaming.MAX_PENDING_WINDOWS", 1
+        ), patch("backend.streaming.transcribe_pcm", recognize), TestClient(app) as client:
+            with client.websocket_connect("/ws/transcribe") as socket:
+                socket.receive_json()
+                for size in (3200, 3200, 1600):
+                    socket.send_bytes(bytes(size))
+                    self.assertEqual(socket.receive_json()["type"], "audio_received")
+                socket.send_text("end")
+                events = [socket.receive_json() for _ in range(4)]
+                self.assertEqual([event["type"] for event in events], [
+                    "transcript", "transcript", "transcript", "complete"
+                ])
+                self.assertEqual(events[-1]["audio_seconds"], 0.25)
+        self.assertEqual(calls, [3200, 3200, 1600])
+
     def test_transcript_before_end_and_final_remainder(self):
         calls = []
 

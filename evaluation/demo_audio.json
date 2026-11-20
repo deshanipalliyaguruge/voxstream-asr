@@ -1,0 +1,22 @@
+[
+  {
+    "language": "mandarin",
+    "source": "samples/mandarin_16k.wav",
+    "output": "samples/demo_mandarin_repeated_16k.wav",
+    "repeats": 5,
+    "gap_seconds": 0.25,
+    "duration_seconds": 22.0196875,
+    "purpose": "Progressive-delivery demonstration using repeated existing audio; not independent accuracy evidence.",
+    "speech_type": "original Qwen demo audio, repeated"
+  },
+  {
+    "language": "indonesian",
+    "source": "samples/indonesian_16k.wav",
+    "output": "samples/demo_indonesian_repeated_16k.wav",
+    "repeats": 5,
+    "gap_seconds": 0.25,
+    "duration_seconds": 21.5496875,
+    "purpose": "Progressive-delivery demonstration using repeated existing audio; not independent accuracy evidence.",
+    "speech_type": "synthetic"
+  }
+]

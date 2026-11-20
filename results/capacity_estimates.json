@@ -1,0 +1,84 @@
+{
+  "measurement_vs_estimate": "Only the source 1/2-stream runs were measured. Every large-call row is an estimate.",
+  "baselines": [
+    {
+      "source": "results/benchmark_1streams_20261120T114954283360Z.json",
+      "streams": 1,
+      "aggregate_audio_seconds": 15.05125,
+      "run_elapsed_seconds": 34.07,
+      "reference_logical_cpus": 4,
+      "aggregate_audio_seconds_per_wall_second": 0.44177428823011444,
+      "vcpu_budget_per_continuous_leg": 9.05439747529275,
+      "system_cpu_mean_percent": 45.3,
+      "system_cpu_peak_percent": 91.9,
+      "application_peak_rss_mib": 1050.9
+    },
+    {
+      "source": "results/benchmark_2streams_20261120T115421062245Z.json",
+      "streams": 2,
+      "aggregate_audio_seconds": 30.1025,
+      "run_elapsed_seconds": 56.576,
+      "reference_logical_cpus": 4,
+      "aggregate_audio_seconds_per_wall_second": 0.532071903280543,
+      "vcpu_budget_per_continuous_leg": 7.517780915206378,
+      "system_cpu_mean_percent": 79.1,
+      "system_cpu_peak_percent": 100.0,
+      "application_peak_rss_mib": 1050.0
+    }
+  ],
+  "scenario": {
+    "vcpu_per_server": 8,
+    "ram_gib_per_server": 16,
+    "target_utilization": 0.7,
+    "selected_vcpu_budget_per_leg": 9.05439747529275,
+    "selection": "Larger elapsed-throughput budget of the two measured runs, including slow initial requests and finalization.",
+    "formula": "ceil(call_legs * selected_budget / (vcpu_per_server * target_utilization)); RAM and vCPU are server count times server allocation.",
+    "assumptions": [
+      "Future vCPUs have the same effective performance as logical CPUs on the reference laptop; not verified on server hardware.",
+      "Throughput scales linearly with allocated CPU using a future parallel worker design; not verified by this prototype.",
+      "Every call continuously sends speech; no silence/activity discount is applied.",
+      "Server RAM is a planning allocation of 16 GiB, not a measured RAM requirement. Each server would initially run at most four isolated two-thread model workers; approximately 1 GiB observed RSS per model process does not establish committed-memory needs.",
+      "Thirty percent headroom is reserved. No extra server is included for failover, redundancy, traffic spikes, or observability infrastructure.",
+      "This elapsed-throughput method charges the whole machine during stalls; it is not measured inference CPU work and may materially overestimate CPU budgets.",
+      "Additional aggregate throughput does not shorten a single serial request. These server counts cannot guarantee first-text or finalization latency."
+    ]
+  },
+  "estimates": [
+    {
+      "call_legs": 50,
+      "estimated_vcpu": 648,
+      "estimated_ram_gib": 1296,
+      "estimated_servers": 81,
+      "status": "unvalidated throughput-budget scenario; not demonstrated real-time capacity"
+    },
+    {
+      "call_legs": 100,
+      "estimated_vcpu": 1296,
+      "estimated_ram_gib": 2592,
+      "estimated_servers": 162,
+      "status": "unvalidated throughput-budget scenario; not demonstrated real-time capacity"
+    },
+    {
+      "call_legs": 200,
+      "estimated_vcpu": 2592,
+      "estimated_ram_gib": 5184,
+      "estimated_servers": 324,
+      "status": "unvalidated throughput-budget scenario; not demonstrated real-time capacity"
+    },
+    {
+      "call_legs": 500,
+      "estimated_vcpu": 6472,
+      "estimated_ram_gib": 12944,
+      "estimated_servers": 809,
+      "status": "unvalidated throughput-budget scenario; not demonstrated real-time capacity"
+    },
+    {
+      "call_legs": 1000,
+      "estimated_vcpu": 12936,
+      "estimated_ram_gib": 25872,
+      "estimated_servers": 1617,
+      "status": "unvalidated throughput-budget scenario; not demonstrated real-time capacity"
+    }
+  ],
+  "capacity_conclusion": "Two short streams completed, but the instrumented runs did not demonstrate sustainable real-time capacity at either one or two streams. Do not describe the two-stream completion result as two supported real-time calls."
+}

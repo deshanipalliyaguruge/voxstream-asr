@@ -20,6 +20,10 @@ class FakeSocket {
   emit(event) { this.onmessage?.({ data: JSON.stringify(event) }); }
 
   send(data) {
+    if (FakeSocket.mode === 'model-error') {
+      queueMicrotask(() => this.emit({ type: 'error', message: 'ASR request failed.' }));
+      return;
+    }
     if (FakeSocket.mode === 'disconnect') {
       queueMicrotask(() => this.onclose?.());
       return;
@@ -75,6 +79,18 @@ test('unexpected closure rejects instead of reporting success', async () => {
     await assert.rejects(streamPcm({ buffer: new ArrayBuffer(3200), offset: 0, size: 3200 }, {
       onEvent() {}, onProgress() {},
     }), /Connection lost/);
+  } finally {
+    FakeSocket.mode = 'success';
+  }
+});
+
+test('backend model error is surfaced and closes the client session', async () => {
+  FakeSocket.mode = 'model-error';
+  try {
+    await assert.rejects(streamPcm({ buffer: new ArrayBuffer(3200), offset: 0, size: 3200 }, {
+      onEvent() {}, onProgress() {},
+    }), /ASR request failed/);
+    assert.equal(FakeSocket.latest.readyState, 3);
   } finally {
     FakeSocket.mode = 'success';
   }

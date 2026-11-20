@@ -1,0 +1,19 @@
+{
+  "provenance": "Manually recorded from the user's pasted paced-stream output after the final-window queue fix.",
+  "audio": "samples/demo_indonesian_repeated_16k.wav",
+  "audio_seconds": 21.5496875,
+  "sending_seconds": 21.55,
+  "completed": true,
+  "backend_first_text_ms": 33176.2,
+  "backend_finalization_ms": 29709.7,
+  "asr_request_ms_by_segment": [29262.0, 4544.5, 3665.9, 3943.5, 4029.3, 1898.7],
+  "queue_wait_ms_by_segment": [0.4, 25269.9, 25816.1, 25477.0, 25415.5, 27810.7],
+  "segment_2_audio_range_seconds": [4.0, 8.0],
+  "segment_2_text": "harga beras medion di pasar tradisional mencapai empat belas ribu rupiah per kilo keanHumanity is a place where people can find themselves.",
+  "limitations": [
+    "No transcript appeared before sending finished in this run.",
+    "Unrelated English output recurred in segment 2.",
+    "This repeated synthetic clip is not independent accuracy evidence.",
+    "CPU and memory were not instrumented in this diagnostic run; the cause of the slow first request is unconfirmed."
+  ]
+}

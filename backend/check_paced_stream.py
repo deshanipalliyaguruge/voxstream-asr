@@ -5,7 +5,7 @@ import wave
 
 from websockets.asyncio.client import connect
 
-AUDIO_PATH = "samples/english_16k.wav"
+AUDIO_PATH = "samples/demo_indonesian_repeated_16k.wav"
 CHUNK_SAMPLES = 1600  # 100 ms at 16 kHz.
 
 
