@@ -1,0 +1,23 @@
+# Python environment and generated files
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Downloaded runtime and model weights
+external/
+models/
+*.gguf
+
+# Confidential assignment document
+docs/*.pdf
+
+# Local secrets and editor settings
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# Generated output
+*.log
