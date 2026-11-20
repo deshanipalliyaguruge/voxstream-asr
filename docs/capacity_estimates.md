@@ -4,12 +4,14 @@
 
 Two short streams completed, but the instrumented runs did not demonstrate sustainable real-time capacity at either one or two streams. Do not describe the two-stream completion result as two supported real-time calls.
 
-Reference hardware: Intel Core i3-1005G1, 2 physical cores / 4 logical CPUs, 7.75 GiB RAM, Windows 11. Runtime: qwen3-asr.cpp CPU with Qwen3-ASR-0.6B Q8; the server was launched with two inference threads. Both tests used the same 15.05125-second English sample and paced 100 ms chunks. Existing server state was preserved, with no automatic warm-up.
+Reference hardware: Intel Core i3-1005G1, 2 physical cores / 4 logical CPUs, 7.75 GiB RAM, Windows 11. Runtime: qwen3-asr.cpp CPU with Qwen3-ASR-0.6B Q8; the server was launched with two inference threads. The first pair used the original 15.05125-second English demo; the later pair used the 10.56-second independent FLEURS English clip. Both pairs used paced 100 ms chunks and four-second inference windows. Existing server state was preserved, with no automatic warm-up. Different pairs are not a controlled cold/warm comparison.
 
-| Streams | Aggregate audio (s) | Run duration (s) | Mean system CPU | Peak system CPU | Peak app RSS (MiB) |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 15.05 | 34.07 | 45.3% | 91.9% | 1050.9 |
-| 2 | 30.10 | 56.58 | 79.1% | 100.0% | 1050.0 |
+| Clip duration (s) | Streams | Aggregate audio (s) | Run duration (s) | Mean system CPU | Peak system CPU | Peak app RSS (MiB) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 15.05 | 1 | 15.05 | 34.07 | 45.3% | 91.9% | 1050.9 |
+| 15.05 | 2 | 30.10 | 56.58 | 79.1% | 100.0% | 1050.0 |
+| 10.56 | 1 | 10.56 | 22.88 | 63.5% | 100.0% | 1052.7 |
+| 10.56 | 2 | 21.12 | 37.32 | 84.2% | 100.0% | 1048.4 |
 
 Run duration is the longest client completion time among simultaneously started streams, measured from first audio send through completion. This is end-to-end elapsed time, not model RTF or pure inference time. System CPU includes other applications. RSS is sampled process resident memory, may double-count shared pages, and is not committed memory. Approximately stable RSS between one and two streams is consistent with reuse of one model service; per-call memory cannot be reliably inferred from two rounded peaks.
 
@@ -24,10 +26,12 @@ aggregate audio = audio duration per stream × completed streams
 CPU budget per continuous leg = reference logical CPUs × run elapsed / aggregate audio
 ```
 
-- 1-stream observation: 4 × 34.070 / 15.05125 = 9.054 reference CPU equivalents per continuous leg.
-- 2-stream observation: 4 × 56.576 / 30.10250 = 7.518 reference CPU equivalents per continuous leg.
+- 15.05s clip, 1-stream observation: 4 × 34.070 / 15.05125 = 9.054 reference CPU equivalents per continuous leg.
+- 15.05s clip, 2-stream observation: 4 × 56.576 / 30.10250 = 7.518 reference CPU equivalents per continuous leg.
+- 10.56s clip, 1-stream observation: 4 × 22.880 / 10.56000 = 8.667 reference CPU equivalents per continuous leg.
+- 10.56s clip, 2-stream observation: 4 × 37.324 / 21.12000 = 7.069 reference CPU equivalents per continuous leg.
 
-Use the larger budget, 9.054, and assume an 8-vCPU / 16-GiB server with 70% target utilization:
+Use the largest budget across all four observations, 9.054, and assume an 8-vCPU / 16-GiB server with 70% target utilization. The earlier slower run remains the largest budget, so adding the newer measurements does not change the estimate table:
 
 ```text
 servers = ceil(call legs × CPU budget / (8 × 0.70))
@@ -67,3 +71,7 @@ Inputs:
 
 - `results/benchmarks/benchmark_1streams_20261120T114954283360Z.json`
 - `results/benchmarks/benchmark_2streams_20261120T115421062245Z.json`
+- `results/benchmarks/benchmark_1streams_20261120T165330192202Z.json`
+- `results/benchmarks/benchmark_2streams_20261120T165753832720Z.json`
+
+Current machine-readable scenario: `results/evaluation/capacity_estimates.json`. The initial two-run scenario remains unchanged under `results/baselines/capacity_estimates.json`. The 60 independent sequential clips provide accuracy and single-stream observations; they are not pooled as simultaneous-load measurements for this sizing formula.

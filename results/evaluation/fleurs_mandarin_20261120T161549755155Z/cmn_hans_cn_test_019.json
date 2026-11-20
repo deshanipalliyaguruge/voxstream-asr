@@ -1,0 +1,468 @@
+{
+  "language": "mandarin",
+  "sample_id": "cmn_hans_cn_test_019",
+  "source_manifest": "evaluation/fleurs/mandarin.json",
+  "sample": {
+    "sample_id": "cmn_hans_cn_test_019",
+    "source_id": "1905",
+    "source_filename": "10279011772105822622.wav",
+    "raw_reference": "摩尔多瓦的首都是基希讷乌。当地语言是罗马尼亚语，但俄语也被广泛使用。",
+    "reference": "摩 尔 多 瓦 的 首 都 是 基 希 讷 乌 当 地 语 言 是 罗 马 尼 亚 语 但 俄 语 也 被 广 泛 使 用",
+    "source_num_samples": 120960,
+    "speaker_gender": "FEMALE",
+    "archive_member": "test/10279011772105822622.wav",
+    "audio_file": "samples/evaluation/mandarin/019.wav",
+    "reference_file": "samples/evaluation/mandarin/019.txt",
+    "duration_seconds": 7.56,
+    "sample_rate": 16000,
+    "channels": 1,
+    "subtype": "PCM_16",
+    "num_samples": 120960,
+    "clipped_source_samples": 0,
+    "sha256_source_audio": "aa3163b32efca0893a63d3e706738380e8de8d1e8a521445ad06456658c9edc3",
+    "sha256_pcm16_wav": "41c79136bb9990ef97c3527b89e2c70a5493c7f87fe52b3d413669508d21df93"
+  },
+  "request_state": "subsequent request in this run; no automatic warm-up",
+  "stream": {
+    "stream": 1,
+    "success": true,
+    "events": [
+      {
+        "type": "transcript",
+        "segment": 1,
+        "text": "摩尔多瓦的首都是辛基纳乌。当地的语言。",
+        "audio_start_seconds": 0.0,
+        "audio_end_seconds": 4.0,
+        "queue_wait_ms": 0.5,
+        "asr_request_ms": 3228.6,
+        "first_text_ms": 7146.0,
+        "client_elapsed_seconds": 7.147
+      },
+      {
+        "type": "transcript",
+        "segment": 2,
+        "text": "是罗马尼亚语，但俄语也被广泛使用。",
+        "audio_start_seconds": 4.0,
+        "audio_end_seconds": 7.56,
+        "queue_wait_ms": 0.0,
+        "asr_request_ms": 2935.4,
+        "first_text_ms": 7146.0,
+        "client_elapsed_seconds": 10.501
+      },
+      {
+        "type": "complete",
+        "text": "摩尔多瓦的首都是辛基纳乌。当地的语言。 是罗马尼亚语，但俄语也被广泛使用。",
+        "audio_seconds": 7.56,
+        "first_text_ms": 7146.0,
+        "finalization_ms": 2935.8,
+        "client_elapsed_seconds": 10.501
+      }
+    ],
+    "configuration": {
+      "type": "ready",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "window_seconds": 4.0
+    },
+    "sending_seconds": 7.565,
+    "client_first_text_ms": 7147.0,
+    "client_finalization_ms": 2936.6,
+    "client_total_seconds": 10.501,
+    "text": "摩尔多瓦的首都是辛基纳乌。当地的语言。 是罗马尼亚语，但俄语也被广泛使用。"
+  },
+  "accuracy": {
+    "metric": "CER",
+    "reference_units": 31,
+    "errors": 4,
+    "error_rate_percent": 12.9,
+    "substitutions": 3,
+    "deletions": 0,
+    "insertions": 1,
+    "edits": [
+      {
+        "type": "substitution",
+        "reference": "基",
+        "hypothesis": "辛"
+      },
+      {
+        "type": "substitution",
+        "reference": "希",
+        "hypothesis": "基"
+      },
+      {
+        "type": "substitution",
+        "reference": "讷",
+        "hypothesis": "纳"
+      },
+      {
+        "type": "insertion",
+        "hypothesis": "的"
+      }
+    ]
+  },
+  "resource_summary": {
+    "sampled_seconds": 10.505,
+    "system_cpu_mean_percent": 52.77,
+    "system_cpu_peak_percent": 72.4,
+    "application_cpu_mean_machine_percent": 27.96,
+    "application_cpu_peak_machine_percent": 52.33,
+    "application_rss_mean_mib": 1050.92,
+    "application_rss_peak_mib": 1056.07,
+    "asr_rss_peak_mib": 1030.96,
+    "minimum_available_ram_mib": 862.1,
+    "sampling_incomplete": false
+  },
+  "resource_samples": [
+    {
+      "elapsed_seconds": 0.508,
+      "system_cpu_percent": 29.5,
+      "available_ram_mib": 890.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1025.62109375,
+          "cpu_machine_percent": 2.775
+        },
+        "backend": {
+          "rss_mib": 24.7734375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 1.008,
+      "system_cpu_percent": 38.5,
+      "available_ram_mib": 865.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1025.62109375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 24.78125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 1.507,
+      "system_cpu_percent": 72.4,
+      "available_ram_mib": 871.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1025.62109375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 24.79296875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 2.007,
+      "system_cpu_percent": 35.7,
+      "available_ram_mib": 862.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 1025.62109375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 24.79296875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 2.511,
+      "system_cpu_percent": 43.6,
+      "available_ram_mib": 862.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1025.62109375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 24.79296875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 3.011,
+      "system_cpu_percent": 29.7,
+      "available_ram_mib": 880.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1025.62109375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 24.79296875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 3.511,
+      "system_cpu_percent": 30.0,
+      "available_ram_mib": 881.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1025.62109375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 24.79296875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 4.014,
+      "system_cpu_percent": 39.0,
+      "available_ram_mib": 880.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1025.62109375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 24.984375,
+          "cpu_machine_percent": 4.7
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 4.505,
+      "system_cpu_percent": 61.1,
+      "available_ram_mib": 894.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1026.125,
+          "cpu_machine_percent": 32.8
+        },
+        "backend": {
+          "rss_mib": 25.10546875,
+          "cpu_machine_percent": 7.8
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 5.01,
+      "system_cpu_percent": 62.0,
+      "available_ram_mib": 897.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 1026.125,
+          "cpu_machine_percent": 49.225
+        },
+        "backend": {
+          "rss_mib": 25.11328125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 5.512,
+      "system_cpu_percent": 69.5,
+      "available_ram_mib": 889.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1022.19140625,
+          "cpu_machine_percent": 46.1
+        },
+        "backend": {
+          "rss_mib": 25.11328125,
+          "cpu_machine_percent": 0.775
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 6.02,
+      "system_cpu_percent": 68.1,
+      "available_ram_mib": 903.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 1026.17578125,
+          "cpu_machine_percent": 46.925
+        },
+        "backend": {
+          "rss_mib": 25.11328125,
+          "cpu_machine_percent": 0.75
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 6.541,
+      "system_cpu_percent": 60.6,
+      "available_ram_mib": 890.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.484375,
+          "cpu_machine_percent": 49.975
+        },
+        "backend": {
+          "rss_mib": 25.11328125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 7.063,
+      "system_cpu_percent": 57.7,
+      "available_ram_mib": 892.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1030.95703125,
+          "cpu_machine_percent": 51.575
+        },
+        "backend": {
+          "rss_mib": 25.11328125,
+          "cpu_machine_percent": 0.75
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 7.567,
+      "system_cpu_percent": 20.3,
+      "available_ram_mib": 895.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.40625,
+          "cpu_machine_percent": 12.1
+        },
+        "backend": {
+          "rss_mib": 22.2265625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 8.068,
+      "system_cpu_percent": 58.5,
+      "available_ram_mib": 894.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1030.61328125,
+          "cpu_machine_percent": 21.1
+        },
+        "backend": {
+          "rss_mib": 22.51171875,
+          "cpu_machine_percent": 13.275
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 8.569,
+      "system_cpu_percent": 70.3,
+      "available_ram_mib": 883.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1030.7734375,
+          "cpu_machine_percent": 49.225
+        },
+        "backend": {
+          "rss_mib": 22.51171875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 9.071,
+      "system_cpu_percent": 70.5,
+      "available_ram_mib": 890.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1022.1640625,
+          "cpu_machine_percent": 50.0
+        },
+        "backend": {
+          "rss_mib": 22.51171875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 9.577,
+      "system_cpu_percent": 68.2,
+      "available_ram_mib": 883.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 1026.1953125,
+          "cpu_machine_percent": 50.0
+        },
+        "backend": {
+          "rss_mib": 22.51171875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 10.081,
+      "system_cpu_percent": 58.9,
+      "available_ram_mib": 886.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.078125,
+          "cpu_machine_percent": 50.0
+        },
+        "backend": {
+          "rss_mib": 22.51171875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 10.505,
+      "system_cpu_percent": 65.7,
+      "available_ram_mib": 863.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.203125,
+          "cpu_machine_percent": 48.275
+        },
+        "backend": {
+          "rss_mib": 22.515625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    }
+  ],
+  "monitored_processes": [
+    {
+      "pid": 15580,
+      "role": "backend"
+    },
+    {
+      "pid": 18424,
+      "role": "backend"
+    },
+    {
+      "pid": 22892,
+      "role": "asr"
+    }
+  ]
+}

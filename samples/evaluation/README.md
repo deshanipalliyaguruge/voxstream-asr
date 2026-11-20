@@ -10,7 +10,7 @@ These folders contain a fixed small subset of the Google FLEURS **test** split. 
 
 Each folder has `001.wav` through `020.wav`, with corresponding `001.txt` through `020.txt` reference files. WAVs are 16 kHz mono PCM16. Text files preserve the dataset-normalized transcription, including any source whitespace. Do not replace references with model-generated text.
 
-All 60 WAV headers, audio frame counts, reference-file contents, saved SHA-256 hashes, and browser WAV-parser compatibility were verified after download. The audio occupies approximately 19.70 MiB in total. No inference or accuracy scoring has been run on this new subset yet.
+All 60 WAV headers, audio frame counts, reference-file contents, saved SHA-256 hashes, and browser WAV-parser compatibility were verified after download. The audio occupies approximately 19.70 MiB in total. All 60 clips subsequently completed sequential inference/scoring; see [evaluation results](../../docs/evaluation_results.md). The pilot is retained separately and not double-counted.
 
 ## Provenance and selection
 

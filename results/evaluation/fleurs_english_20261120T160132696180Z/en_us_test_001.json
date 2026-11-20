@@ -1,0 +1,559 @@
+{
+  "language": "english",
+  "sample_id": "en_us_test_001",
+  "source_manifest": "evaluation/fleurs/english.json",
+  "sample": {
+    "sample_id": "en_us_test_001",
+    "source_id": "1904",
+    "source_filename": "1003119935936341070.wav",
+    "raw_reference": "However, due to the slow communication channels, styles in the west could lag behind by 25 to 30 year.",
+    "reference": "however due to the slow communication channels styles in the west could lag behind by 25 to 30 year",
+    "source_num_samples": 168960,
+    "speaker_gender": "MALE",
+    "archive_member": "test/1003119935936341070.wav",
+    "audio_file": "samples/evaluation/english/001.wav",
+    "reference_file": "samples/evaluation/english/001.txt",
+    "duration_seconds": 10.56,
+    "sample_rate": 16000,
+    "channels": 1,
+    "subtype": "PCM_16",
+    "num_samples": 168960,
+    "clipped_source_samples": 0,
+    "sha256_source_audio": "33aca50159ec2e3cbcc894eb26faa916d6badb1b49fb75994973561540a7f012",
+    "sha256_pcm16_wav": "7835bd6ffb54ce38a2a9bcde3905ba424faed94d50a474f21a9cbe9209b869df"
+  },
+  "request_state": "existing-not-controlled",
+  "stream": {
+    "stream": 1,
+    "success": true,
+    "events": [
+      {
+        "type": "transcript",
+        "segment": 1,
+        "text": "However, due to the slow communication channels.",
+        "audio_start_seconds": 0.0,
+        "audio_end_seconds": 4.0,
+        "queue_wait_ms": 0.4,
+        "asr_request_ms": 3477.9,
+        "first_text_ms": 7383.7,
+        "client_elapsed_seconds": 7.385
+      },
+      {
+        "type": "transcript",
+        "segment": 2,
+        "text": "Styles in the west could lag behind by twenty five.",
+        "audio_start_seconds": 4.0,
+        "audio_end_seconds": 8.0,
+        "queue_wait_ms": 0.2,
+        "asr_request_ms": 2974.5,
+        "first_text_ms": 7383.7,
+        "client_elapsed_seconds": 10.886
+      },
+      {
+        "type": "transcript",
+        "segment": 3,
+        "text": "For 30 years.",
+        "audio_start_seconds": 8.0,
+        "audio_end_seconds": 10.56,
+        "queue_wait_ms": 319.1,
+        "asr_request_ms": 2022.2,
+        "first_text_ms": 7383.7,
+        "client_elapsed_seconds": 12.909
+      },
+      {
+        "type": "complete",
+        "text": "However, due to the slow communication channels. Styles in the west could lag behind by twenty five. For 30 years.",
+        "audio_seconds": 10.56,
+        "first_text_ms": 7383.7,
+        "finalization_ms": 2341.7,
+        "client_elapsed_seconds": 12.909
+      }
+    ],
+    "configuration": {
+      "type": "ready",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "window_seconds": 4.0
+    },
+    "sending_seconds": 10.566,
+    "client_first_text_ms": 7385.4,
+    "client_finalization_ms": 2342.5,
+    "client_total_seconds": 12.909,
+    "text": "However, due to the slow communication channels. Styles in the west could lag behind by twenty five. For 30 years."
+  },
+  "accuracy": {
+    "metric": "WER",
+    "reference_units": 19,
+    "errors": 4,
+    "error_rate_percent": 21.05,
+    "substitutions": 3,
+    "deletions": 0,
+    "insertions": 1,
+    "edits": [
+      {
+        "type": "insertion",
+        "hypothesis": "twenty"
+      },
+      {
+        "type": "substitution",
+        "reference": "25",
+        "hypothesis": "five"
+      },
+      {
+        "type": "substitution",
+        "reference": "to",
+        "hypothesis": "for"
+      },
+      {
+        "type": "substitution",
+        "reference": "year",
+        "hypothesis": "years"
+      }
+    ]
+  },
+  "resource_summary": {
+    "sampled_seconds": 12.927,
+    "system_cpu_mean_percent": 51.97,
+    "system_cpu_peak_percent": 92.5,
+    "application_cpu_mean_machine_percent": 29.39,
+    "application_cpu_peak_machine_percent": 50.0,
+    "application_rss_mean_mib": 985.58,
+    "application_rss_peak_mib": 1052.0,
+    "asr_rss_peak_mib": 1029.35,
+    "minimum_available_ram_mib": 745.5,
+    "sampling_incomplete": false
+  },
+  "resource_samples": [
+    {
+      "elapsed_seconds": 0.502,
+      "system_cpu_percent": 42.9,
+      "available_ram_mib": 817.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 876.04296875,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 12.94921875,
+          "cpu_machine_percent": 0.775
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 1.018,
+      "system_cpu_percent": 24.2,
+      "available_ram_mib": 835.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 876.04296875,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 13.046875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 1.534,
+      "system_cpu_percent": 65.0,
+      "available_ram_mib": 873.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 876.04296875,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 13.28125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 2.034,
+      "system_cpu_percent": 21.7,
+      "available_ram_mib": 852.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 876.04296875,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 13.36328125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 2.562,
+      "system_cpu_percent": 8.8,
+      "available_ram_mib": 853.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 876.04296875,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 13.5078125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 3.076,
+      "system_cpu_percent": 25.5,
+      "available_ram_mib": 854.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 876.04296875,
+          "cpu_machine_percent": 0.75
+        },
+        "backend": {
+          "rss_mib": 13.55078125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 3.592,
+      "system_cpu_percent": 20.1,
+      "available_ram_mib": 861.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 876.04296875,
+          "cpu_machine_percent": 0.75
+        },
+        "backend": {
+          "rss_mib": 13.6015625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 4.093,
+      "system_cpu_percent": 14.0,
+      "available_ram_mib": 860.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 876.04296875,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 16.63671875,
+          "cpu_machine_percent": 7.025
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 4.596,
+      "system_cpu_percent": 50.8,
+      "available_ram_mib": 813.6,
+      "roles": {
+        "asr": {
+          "rss_mib": 911.07421875,
+          "cpu_machine_percent": 23.475
+        },
+        "backend": {
+          "rss_mib": 19.9921875,
+          "cpu_machine_percent": 6.05
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 5.104,
+      "system_cpu_percent": 55.5,
+      "available_ram_mib": 801.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 911.9765625,
+          "cpu_machine_percent": 50.0
+        },
+        "backend": {
+          "rss_mib": 20.04296875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 5.624,
+      "system_cpu_percent": 84.2,
+      "available_ram_mib": 766.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 942.59375,
+          "cpu_machine_percent": 47.025
+        },
+        "backend": {
+          "rss_mib": 20.07421875,
+          "cpu_machine_percent": 0.75
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 6.113,
+      "system_cpu_percent": 90.5,
+      "available_ram_mib": 745.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 1022.87109375,
+          "cpu_machine_percent": 34.375
+        },
+        "backend": {
+          "rss_mib": 20.09765625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 6.623,
+      "system_cpu_percent": 92.5,
+      "available_ram_mib": 840.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1025.30859375,
+          "cpu_machine_percent": 34.375
+        },
+        "backend": {
+          "rss_mib": 20.109375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 7.113,
+      "system_cpu_percent": 53.2,
+      "available_ram_mib": 839.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.51953125,
+          "cpu_machine_percent": 47.65
+        },
+        "backend": {
+          "rss_mib": 20.12890625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 7.619,
+      "system_cpu_percent": 49.6,
+      "available_ram_mib": 834.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.79296875,
+          "cpu_machine_percent": 33.6
+        },
+        "backend": {
+          "rss_mib": 20.703125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 8.117,
+      "system_cpu_percent": 31.0,
+      "available_ram_mib": 834.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.79296875,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 21.3046875,
+          "cpu_machine_percent": 9.375
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 8.625,
+      "system_cpu_percent": 68.2,
+      "available_ram_mib": 827.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.5546875,
+          "cpu_machine_percent": 41.4
+        },
+        "backend": {
+          "rss_mib": 22.1953125,
+          "cpu_machine_percent": 3.9
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 9.114,
+      "system_cpu_percent": 77.8,
+      "available_ram_mib": 841.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.61328125,
+          "cpu_machine_percent": 47.65
+        },
+        "backend": {
+          "rss_mib": 22.27734375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 9.634,
+      "system_cpu_percent": 65.9,
+      "available_ram_mib": 859.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 1022.0390625,
+          "cpu_machine_percent": 49.975
+        },
+        "backend": {
+          "rss_mib": 22.35546875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 10.155,
+      "system_cpu_percent": 64.0,
+      "available_ram_mib": 831.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 1026.54296875,
+          "cpu_machine_percent": 49.975
+        },
+        "backend": {
+          "rss_mib": 22.36328125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 10.647,
+      "system_cpu_percent": 57.3,
+      "available_ram_mib": 840.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.0234375,
+          "cpu_machine_percent": 48.45
+        },
+        "backend": {
+          "rss_mib": 22.55078125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 11.166,
+      "system_cpu_percent": 43.2,
+      "available_ram_mib": 840.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.23046875,
+          "cpu_machine_percent": 30.35
+        },
+        "backend": {
+          "rss_mib": 22.65625,
+          "cpu_machine_percent": 12.125
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 11.676,
+      "system_cpu_percent": 63.2,
+      "available_ram_mib": 839.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.34765625,
+          "cpu_machine_percent": 49.975
+        },
+        "backend": {
+          "rss_mib": 22.65625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 12.183,
+      "system_cpu_percent": 53.9,
+      "available_ram_mib": 845.6,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.93359375,
+          "cpu_machine_percent": 50.0
+        },
+        "backend": {
+          "rss_mib": 22.65625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 12.687,
+      "system_cpu_percent": 73.1,
+      "available_ram_mib": 840.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1025.5546875,
+          "cpu_machine_percent": 49.225
+        },
+        "backend": {
+          "rss_mib": 22.65625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 12.927,
+      "system_cpu_percent": 63.9,
+      "available_ram_mib": 841.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1024.70703125,
+          "cpu_machine_percent": 45.3
+        },
+        "backend": {
+          "rss_mib": 22.703125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    }
+  ],
+  "monitored_processes": [
+    {
+      "pid": 15580,
+      "role": "backend"
+    },
+    {
+      "pid": 18424,
+      "role": "backend"
+    },
+    {
+      "pid": 22892,
+      "role": "asr"
+    }
+  ]
+}

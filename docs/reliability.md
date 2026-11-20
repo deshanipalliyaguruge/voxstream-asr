@@ -5,12 +5,13 @@
 The following checks were executed successfully on 20 November 2026:
 
 ```powershell
-python -m unittest tests.python.test_streaming tests.python.test_accuracy tests.python.test_benchmark -v
+python -m unittest discover -s tests/python -v
 node --test tests/javascript/stream-client.test.mjs tests/javascript/wav.test.mjs
 ```
 
-- Python: 13 tests passed (6 streaming/session tests, 5 accuracy tests, 2 benchmark-client tests).
+- Latest Python verification: 16 tests passed (6 streaming/session tests, 5 initial accuracy tests, 2 benchmark-client tests, 3 independent-sample scoring/aggregation tests).
 - JavaScript: 8 tests passed (4 streaming-client tests, 4 WAV-parser tests).
+- `python -m pip check`: passed with "No broken requirements found." This validates installed dependency declarations, not a fresh installation.
 - Model inference and WebSocket communication are simulated in these automated tests. They do not replace the separately recorded live CPU and browser demos.
 - The installed Starlette TestClient emits an HTTPX deprecation warning; these tests passed despite that warning. No dependency migration was made immediately before submission.
 

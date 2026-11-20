@@ -1,0 +1,470 @@
+{
+  "language": "indonesian",
+  "sample_id": "id_id_test_002",
+  "source_manifest": "evaluation/fleurs/indonesian.json",
+  "sample": {
+    "sample_id": "id_id_test_002",
+    "source_id": "1907",
+    "source_filename": "10002490060307670158.wav",
+    "raw_reference": "Segera setelah permusuhan pecah, Britania memulai blokade laut Jerman.",
+    "reference": "segera setelah permusuhan pecah britania memulai blokade laut jerman",
+    "source_num_samples": 122880,
+    "speaker_gender": "MALE",
+    "archive_member": "test/10002490060307670158.wav",
+    "audio_file": "samples/evaluation/indonesian/002.wav",
+    "reference_file": "samples/evaluation/indonesian/002.txt",
+    "duration_seconds": 7.68,
+    "sample_rate": 16000,
+    "channels": 1,
+    "subtype": "PCM_16",
+    "num_samples": 122880,
+    "clipped_source_samples": 0,
+    "sha256_source_audio": "698d20dd68ddb80bb02b699ae0fb28a4b1fdf0cb7fe62b13e3f9ba611c6bbd1a",
+    "sha256_pcm16_wav": "be5c98250e75cbf7439450a7b6a3dbdc088f3b9310ea793fb26443035245e175"
+  },
+  "request_state": "subsequent request in this run; no automatic warm-up",
+  "stream": {
+    "stream": 1,
+    "success": true,
+    "events": [
+      {
+        "type": "transcript",
+        "segment": 1,
+        "text": "Segera setelah permusuhan pecah, Britania",
+        "audio_start_seconds": 0.0,
+        "audio_end_seconds": 4.0,
+        "queue_wait_ms": 0.5,
+        "asr_request_ms": 3282.5,
+        "first_text_ms": 7195.3,
+        "client_elapsed_seconds": 7.196
+      },
+      {
+        "type": "transcript",
+        "segment": 2,
+        "text": "memulai blokade laut Cermat",
+        "audio_start_seconds": 4.0,
+        "audio_end_seconds": 7.68,
+        "queue_wait_ms": 0.0,
+        "asr_request_ms": 2945.0,
+        "first_text_ms": 7195.3,
+        "client_elapsed_seconds": 10.633
+      },
+      {
+        "type": "complete",
+        "text": "Segera setelah permusuhan pecah, Britania memulai blokade laut Cermat",
+        "audio_seconds": 7.68,
+        "first_text_ms": 7195.3,
+        "finalization_ms": 2945.4,
+        "client_elapsed_seconds": 10.634
+      }
+    ],
+    "configuration": {
+      "type": "ready",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "window_seconds": 4.0
+    },
+    "sending_seconds": 7.687,
+    "client_first_text_ms": 7196.4,
+    "client_finalization_ms": 2947.6,
+    "client_total_seconds": 10.634,
+    "text": "Segera setelah permusuhan pecah, Britania memulai blokade laut Cermat"
+  },
+  "accuracy": {
+    "metric": "WER",
+    "reference_units": 9,
+    "errors": 1,
+    "error_rate_percent": 11.11,
+    "substitutions": 1,
+    "deletions": 0,
+    "insertions": 0,
+    "edits": [
+      {
+        "type": "substitution",
+        "reference": "jerman",
+        "hypothesis": "cermat"
+      }
+    ]
+  },
+  "resource_summary": {
+    "sampled_seconds": 10.64,
+    "system_cpu_mean_percent": 51.39,
+    "system_cpu_peak_percent": 72.2,
+    "application_cpu_mean_machine_percent": 27.73,
+    "application_cpu_peak_machine_percent": 50.77,
+    "application_rss_mean_mib": 1047.95,
+    "application_rss_peak_mib": 1053.98,
+    "asr_rss_peak_mib": 1030.36,
+    "minimum_available_ram_mib": 851.1,
+    "sampling_incomplete": false
+  },
+  "resource_samples": [
+    {
+      "elapsed_seconds": 0.519,
+      "system_cpu_percent": 18.8,
+      "available_ram_mib": 882.6,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.58203125,
+          "cpu_machine_percent": 2.2
+        },
+        "backend": {
+          "rss_mib": 22.85546875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 1.02,
+      "system_cpu_percent": 39.7,
+      "available_ram_mib": 892.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.58203125,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 22.921875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 1.52,
+      "system_cpu_percent": 51.9,
+      "available_ram_mib": 851.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.58203125,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 22.984375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 2.019,
+      "system_cpu_percent": 49.6,
+      "available_ram_mib": 858.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.58203125,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 23.0546875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 2.52,
+      "system_cpu_percent": 59.7,
+      "available_ram_mib": 859.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.58203125,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 23.1171875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 3.022,
+      "system_cpu_percent": 26.9,
+      "available_ram_mib": 881.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.58203125,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 23.29296875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 3.541,
+      "system_cpu_percent": 52.2,
+      "available_ram_mib": 880.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.58203125,
+          "cpu_machine_percent": 0.75
+        },
+        "backend": {
+          "rss_mib": 23.4140625,
+          "cpu_machine_percent": 0.75
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 4.059,
+      "system_cpu_percent": 19.5,
+      "available_ram_mib": 880.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.58203125,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 23.5078125,
+          "cpu_machine_percent": 6.825
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 4.563,
+      "system_cpu_percent": 58.9,
+      "available_ram_mib": 874.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1022.45703125,
+          "cpu_machine_percent": 31.05
+        },
+        "backend": {
+          "rss_mib": 23.57421875,
+          "cpu_machine_percent": 7.575
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 5.084,
+      "system_cpu_percent": 60.9,
+      "available_ram_mib": 875.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1022.46484375,
+          "cpu_machine_percent": 49.975
+        },
+        "backend": {
+          "rss_mib": 23.60546875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 5.603,
+      "system_cpu_percent": 69.8,
+      "available_ram_mib": 875.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1022.4453125,
+          "cpu_machine_percent": 47.775
+        },
+        "backend": {
+          "rss_mib": 23.60546875,
+          "cpu_machine_percent": 1.525
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 6.109,
+      "system_cpu_percent": 62.8,
+      "available_ram_mib": 873.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 1026.69140625,
+          "cpu_machine_percent": 48.45
+        },
+        "backend": {
+          "rss_mib": 23.61328125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 6.609,
+      "system_cpu_percent": 67.2,
+      "available_ram_mib": 873.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.04296875,
+          "cpu_machine_percent": 49.225
+        },
+        "backend": {
+          "rss_mib": 23.62890625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 7.114,
+      "system_cpu_percent": 65.1,
+      "available_ram_mib": 865.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1030.35546875,
+          "cpu_machine_percent": 48.45
+        },
+        "backend": {
+          "rss_mib": 23.62890625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 7.615,
+      "system_cpu_percent": 40.6,
+      "available_ram_mib": 863.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.82421875,
+          "cpu_machine_percent": 11.725
+        },
+        "backend": {
+          "rss_mib": 23.76953125,
+          "cpu_machine_percent": 0.775
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 8.116,
+      "system_cpu_percent": 35.7,
+      "available_ram_mib": 865.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.32421875,
+          "cpu_machine_percent": 14.05
+        },
+        "backend": {
+          "rss_mib": 23.88671875,
+          "cpu_machine_percent": 12.5
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 8.619,
+      "system_cpu_percent": 72.2,
+      "available_ram_mib": 862.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.54296875,
+          "cpu_machine_percent": 50.775
+        },
+        "backend": {
+          "rss_mib": 23.88671875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 9.125,
+      "system_cpu_percent": 52.3,
+      "available_ram_mib": 872.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 1019.59765625,
+          "cpu_machine_percent": 48.55
+        },
+        "backend": {
+          "rss_mib": 23.88671875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 9.631,
+      "system_cpu_percent": 61.7,
+      "available_ram_mib": 870.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1024.05078125,
+          "cpu_machine_percent": 50.0
+        },
+        "backend": {
+          "rss_mib": 23.88671875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 10.139,
+      "system_cpu_percent": 54.5,
+      "available_ram_mib": 868.6,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.16796875,
+          "cpu_machine_percent": 49.975
+        },
+        "backend": {
+          "rss_mib": 23.88671875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 10.638,
+      "system_cpu_percent": 60.2,
+      "available_ram_mib": 865.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.7421875,
+          "cpu_machine_percent": 49.225
+        },
+        "backend": {
+          "rss_mib": 23.890625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 10.64,
+      "system_cpu_percent": 0.0,
+      "available_ram_mib": 865.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.7421875,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 23.890625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    }
+  ],
+  "monitored_processes": [
+    {
+      "pid": 15580,
+      "role": "backend"
+    },
+    {
+      "pid": 18424,
+      "role": "backend"
+    },
+    {
+      "pid": 22892,
+      "role": "asr"
+    }
+  ]
+}

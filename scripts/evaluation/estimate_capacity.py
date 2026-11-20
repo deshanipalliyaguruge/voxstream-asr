@@ -7,6 +7,8 @@ from pathlib import Path
 INPUTS = [
     Path("results/benchmarks/benchmark_1streams_20261120T114954283360Z.json"),
     Path("results/benchmarks/benchmark_2streams_20261120T115421062245Z.json"),
+    Path("results/benchmarks/benchmark_1streams_20261120T165330192202Z.json"),
+    Path("results/benchmarks/benchmark_2streams_20261120T165753832720Z.json"),
 ]
 SERVER_VCPU = 8
 SERVER_RAM_GIB = 16
@@ -28,6 +30,8 @@ def main():
         baselines.append({
             "source": path.as_posix(),
             "streams": len(streams),
+            "audio_file": run["configuration"]["audio"],
+            "audio_seconds_per_stream": run["configuration"]["audio_seconds"],
             "aggregate_audio_seconds": audio_seconds,
             "run_elapsed_seconds": elapsed_seconds,
             "reference_logical_cpus": run["hardware"]["logical_cpus"],
@@ -57,7 +61,7 @@ def main():
             "ram_gib_per_server": SERVER_RAM_GIB,
             "target_utilization": TARGET_UTILIZATION,
             "selected_vcpu_budget_per_leg": conservative_budget,
-            "selection": "Larger elapsed-throughput budget of the two measured runs, including slow initial requests and finalization.",
+            "selection": "Largest elapsed-throughput budget among all four measured runs (original demo and independent FLEURS one/two-stream pairs), including slow initial requests and finalization. Server states were uncontrolled; this is a scenario, not a fitted capacity model.",
             "formula": "ceil(call_legs * selected_budget / (vcpu_per_server * target_utilization)); RAM and vCPU are server count times server allocation.",
             "assumptions": [
                 "Future vCPUs have the same effective performance as logical CPUs on the reference laptop; not verified on server hardware.",
@@ -72,19 +76,20 @@ def main():
         "estimates": rows,
         "capacity_conclusion": "Two short streams completed, but the instrumented runs did not demonstrate sustainable real-time capacity at either one or two streams. Do not describe the two-stream completion result as two supported real-time calls.",
     }
-    output = Path("results/baselines/capacity_estimates.json")
+    output = Path("results/evaluation/capacity_estimates.json")
+    output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     lines = [
         "# Capacity and sizing estimates", "",
         "## Measured evidence", "",
         report["capacity_conclusion"], "",
-        "Reference hardware: Intel Core i3-1005G1, 2 physical cores / 4 logical CPUs, 7.75 GiB RAM, Windows 11. Runtime: qwen3-asr.cpp CPU with Qwen3-ASR-0.6B Q8; the server was launched with two inference threads. Both tests used the same 15.05125-second English sample and paced 100 ms chunks. Existing server state was preserved, with no automatic warm-up.", "",
-        "| Streams | Aggregate audio (s) | Run duration (s) | Mean system CPU | Peak system CPU | Peak app RSS (MiB) |",
-        "| --- | --- | --- | --- | --- | --- |",
+        "Reference hardware: Intel Core i3-1005G1, 2 physical cores / 4 logical CPUs, 7.75 GiB RAM, Windows 11. Runtime: qwen3-asr.cpp CPU with Qwen3-ASR-0.6B Q8; the server was launched with two inference threads. The first pair used the original 15.05125-second English demo; the later pair used the 10.56-second independent FLEURS English clip. Both pairs used paced 100 ms chunks and four-second inference windows. Existing server state was preserved, with no automatic warm-up. Different pairs are not a controlled cold/warm comparison.", "",
+        "| Clip duration (s) | Streams | Aggregate audio (s) | Run duration (s) | Mean system CPU | Peak system CPU | Peak app RSS (MiB) |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for b in baselines:
-        lines.append(f"| {b['streams']} | {b['aggregate_audio_seconds']:.2f} | {b['run_elapsed_seconds']:.2f} | {b['system_cpu_mean_percent']:.1f}% | {b['system_cpu_peak_percent']:.1f}% | {b['application_peak_rss_mib']:.1f} |")
+        lines.append(f"| {b['audio_seconds_per_stream']:.2f} | {b['streams']} | {b['aggregate_audio_seconds']:.2f} | {b['run_elapsed_seconds']:.2f} | {b['system_cpu_mean_percent']:.1f}% | {b['system_cpu_peak_percent']:.1f}% | {b['application_peak_rss_mib']:.1f} |")
     lines.extend([
         "", "Run duration is the longest client completion time among simultaneously started streams, measured from first audio send through completion. This is end-to-end elapsed time, not model RTF or pure inference time. System CPU includes other applications. RSS is sampled process resident memory, may double-count shared pages, and is not committed memory. Approximately stable RSS between one and two streams is consistent with reuse of one model service; per-call memory cannot be reliably inferred from two rounded peaks.", "",
         "## Provisional throughput-budget scenario", "",
@@ -96,9 +101,9 @@ def main():
         "```", "",
     ])
     for b in baselines:
-        lines.append(f"- {b['streams']}-stream observation: 4 × {b['run_elapsed_seconds']:.3f} / {b['aggregate_audio_seconds']:.5f} = {b['vcpu_budget_per_continuous_leg']:.3f} reference CPU equivalents per continuous leg.")
+        lines.append(f"- {b['audio_seconds_per_stream']:.2f}s clip, {b['streams']}-stream observation: 4 × {b['run_elapsed_seconds']:.3f} / {b['aggregate_audio_seconds']:.5f} = {b['vcpu_budget_per_continuous_leg']:.3f} reference CPU equivalents per continuous leg.")
     lines.extend([
-        "", f"Use the larger budget, {conservative_budget:.3f}, and assume an 8-vCPU / 16-GiB server with 70% target utilization:", "",
+        "", f"Use the largest budget across all four observations, {conservative_budget:.3f}, and assume an 8-vCPU / 16-GiB server with 70% target utilization. The earlier slower run remains the largest budget, so adding the newer measurements does not change the estimate table:", "",
         "```text", "servers = ceil(call legs × CPU budget / (8 × 0.70))",
         "estimated vCPU = servers × 8", "estimated RAM = servers × 16 GiB", "```", "",
         "| Call legs | Estimated vCPU | Estimated RAM (GiB) | Estimated servers | Reason / assumption |",
@@ -115,6 +120,7 @@ def main():
         "Inputs:", "",
     ])
     lines.extend(f"- `{path.as_posix()}`" for path in INPUTS)
+    lines.extend(["", "Current machine-readable scenario: `results/evaluation/capacity_estimates.json`. The initial two-run scenario remains unchanged under `results/baselines/capacity_estimates.json`. The 60 independent sequential clips provide accuracy and single-stream observations; they are not pooled as simultaneous-load measurements for this sizing formula."])
     destination = Path("docs/capacity_estimates.md")
     destination.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Selected provisional CPU budget per leg: {conservative_budget:.3f}")

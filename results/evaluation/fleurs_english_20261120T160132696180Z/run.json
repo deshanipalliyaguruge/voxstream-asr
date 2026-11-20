@@ -1,0 +1,82 @@
+{
+  "created_at_utc": "2026-11-20T16:01:32.696696+00:00",
+  "status": "complete",
+  "requested": 20,
+  "processed": 20,
+  "selected_sample_ids": [
+    "en_us_test_001",
+    "en_us_test_002",
+    "en_us_test_003",
+    "en_us_test_004",
+    "en_us_test_005",
+    "en_us_test_006",
+    "en_us_test_007",
+    "en_us_test_008",
+    "en_us_test_009",
+    "en_us_test_010",
+    "en_us_test_011",
+    "en_us_test_012",
+    "en_us_test_013",
+    "en_us_test_014",
+    "en_us_test_015",
+    "en_us_test_016",
+    "en_us_test_017",
+    "en_us_test_018",
+    "en_us_test_019",
+    "en_us_test_020"
+  ],
+  "dataset_revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "hardware": {
+    "cpu": "Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz",
+    "physical_cores": 2,
+    "logical_cpus": 4,
+    "ram_gib": 7.75,
+    "os": "Windows-11-10.0.26200-SP0"
+  },
+  "configuration": {
+    "concurrent_streams": 1,
+    "delivery_chunk_ms": 100,
+    "timeout_seconds": 180,
+    "model": "Qwen3-ASR-0.6B Q8 GGUF",
+    "runtime": "qwen3-asr.cpp CPU; record actual server launch settings separately",
+    "initial_server_state_user_declared": "existing-not-controlled",
+    "warmup": "No warm-up or retries performed by this script; language clips are processed sequentially in manifest order."
+  },
+  "accuracy_method": "Dataset-normalized references; NFKC, casefold, punctuation/symbols replaced by spaces. WER uses whitespace word tokens; Mandarin CER uses normalized non-whitespace characters. No number-word conversion or simplified/traditional conversion. Corpus rates use total edits / total reference units, not average clip percentages. This convenience subset is not representative population accuracy.",
+  "resource_method": "Approximate 0.5-second samples across each session, including connection/sending/finalization. Means are weighted by observed sample intervals. CPU normalized across logical CPUs; system CPU includes other programs. Application memory is summed ASR/backend RSS and may double-count shared pages; not committed memory. Sampling may miss brief peaks; load generator excluded from application RSS. No separate idle baseline is collected by this pilot.",
+  "timing_method": "First text: first audio send to first nonempty transcript. Total: first audio send to complete. Final wait: sending end to complete. These intervals overlap; none is model-only inference time.",
+  "summary": {
+    "english": {
+      "attempted": 20,
+      "completed": 20,
+      "failed": 0,
+      "metric": "WER",
+      "total_reference_units_scored": 440,
+      "total_edits": 44,
+      "corpus_error_rate_percent": 10.0,
+      "accuracy_scope": "Completed clips only; failed clips are unscored and counted separately. Empty completed hypotheses are scored as deletions. No failed clip is silently dropped.",
+      "latency_completed_clips": {
+        "client_first_text_ms": {
+          "count": 20,
+          "median": 7133.799999999999,
+          "min": 6550.8,
+          "max": 14190.5
+        },
+        "client_finalization_ms": {
+          "count": 20,
+          "median": 3179.9,
+          "min": 2342.5,
+          "max": 9987.0
+        },
+        "client_total_seconds": {
+          "count": 20,
+          "median": 13.048,
+          "min": 8.404,
+          "max": 23.895
+        }
+      }
+    }
+  },
+  "not_attempted": 0,
+  "finished_at_utc": "2026-11-20T16:05:59.523832+00:00"
+}

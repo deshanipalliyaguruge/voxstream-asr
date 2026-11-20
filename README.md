@@ -128,7 +128,17 @@ Evaluation files are already downloaded locally. To reproduce the fixed subset:
 python -m scripts.setup.download_evaluation_samples --count 20
 ```
 
-See [sample provenance](samples/evaluation/README.md). Each language has 20 WAV files and paired reference TXT files; manifests under `evaluation/fleurs/` preserve revision, selection rule, source IDs, references, and hashes. New-subset inference/scoring is **not yet implemented or run**. Do not treat downloaded samples as evaluation results.
+See [sample provenance](samples/evaluation/README.md). Each language has 20 WAV files and paired reference TXT files; manifests under `evaluation/fleurs/` preserve revision, selection rule, source IDs, references, and hashes. All 60 clips have now been evaluated successfully. The [measured summary](docs/evaluation_results.md) reports English WER 10.00%, Mandarin CER 12.59%, and Indonesian WER 23.43%, plus latency, CPU/RSS, and limitations. These are separate single-stream language runs; they are not a concurrency test.
+
+Start with one live pilot, with both backend services running and no other transcription active:
+
+```powershell
+python -m scripts.evaluation.run_samples --language english --limit 1
+```
+
+The runner uses paced WebSocket audio, captures first-text/total/finalization latency and approximate CPU/RSS, and scores WER (English/Indonesian) or CER (Mandarin). It saves a unique run folder under `results/evaluation/`, including per-clip references, hypotheses, segment events, resource samples, provenance, and an updated `run.json` summary. No model warm-up is automatic; the initial server state is explicitly uncontrolled by default. Basic number formatting differences are not normalized away. Corpus scores use total edits divided by total reference units, with failed/unattempted clips reported separately.
+
+After inspecting a successful pilot, `--limit 20` selects the first 20 manifest clips in one language; `--language all --limit 20` selects all 60. They run one at a time, not concurrently. A stream failure is saved and stops the batch to avoid sending more work to a potentially still-busy model process. Results are written after every clip; previous run folders are not overwritten. The concurrency test remains a separate benchmark.
 
 To recreate repeated demo fixtures from existing prepared Mandarin/Indonesian demo WAVs:
 
@@ -161,8 +171,11 @@ The Indonesian scorer evaluates one synthetic clip, not the new FLEURS subset. T
 - [Capacity estimates](docs/capacity_estimates.md): required 50–1,000-call table and formulas.
 - [Alternative ASR](docs/alternative_asr.md): researched faster-whisper/CTranslate2 comparison; not locally benchmarked.
 - [Reliability](docs/reliability.md): automated and user-run browser checks.
+- [Independent-sample results](docs/evaluation_results.md): 60-clip accuracy, latency, CPU, and RSS summary.
+- [Concurrency results](docs/concurrency_results.md): one/two-stream comparison using a FLEURS clip.
+- [Submission checklist](docs/submission_checklist.md): requirement evidence, remaining candidate actions, and video outline.
 - [Development/cleanup notes](docs/development.md): current commands and old-path migration.
 
-Raw result JSON was moved without changing its contents, so captured historical paths may refer to the old layout. Active sample manifests and documentation use current paths. Initial one/two-stream runs completed but did not demonstrate sustainable real-time capacity. Independent-sample accuracy, a fresh-install review, and the candidate's personal explanation/demo video remain outstanding.
+Raw result JSON was moved without changing its contents, so captured historical paths may refer to the old layout. Active sample manifests and documentation use current paths. Initial one/two-stream runs completed but did not demonstrate sustainable real-time capacity. The independent 60-clip evaluation is complete; a fresh-install review and the candidate's personal explanation/demo video remain outstanding.
 
 Third-party sources: [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR), [qwen3-asr.cpp](https://github.com/predict-woo/qwen3-asr.cpp), and [FLEURS](https://huggingface.co/datasets/google/fleurs). Model weights, third-party source/builds, virtual environments, local backup checkpoints, secrets, and assignment PDFs are excluded by `.gitignore`. Preserve dataset attribution when sharing evaluation samples.

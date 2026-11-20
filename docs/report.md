@@ -1,6 +1,6 @@
 # CPU multilingual speech-to-text: project report
 
-Prepared 20 November 2026. Report draft: English and Mandarin reference-based accuracy checks and the personal presentation video remain outstanding. Reported measurements and limitations below are actual observations; untested sizing assumptions are identified separately.
+Prepared 20 November 2026. Independent reference-based evaluation is complete for 20 clips in each language. Final reproducibility review and the personal presentation video remain outstanding. Reported measurements and limitations below are actual observations; untested sizing assumptions are identified separately.
 
 ## Goal and implemented approach
 
@@ -37,6 +37,22 @@ Audio delivery is paced independently of incoming transcript events. First-text 
 `scripts/benchmarks/benchmark.py` sends actual paced streams and samples CPU/process RSS approximately every 0.5 seconds through finalization. System CPU includes unrelated applications. Application CPU is normalized across four logical CPUs. RSS sums detected ASR/backend processes, can double-count shared pages, and is not committed memory. There is no automatic warm-up. Runs are short observations, not repeated controlled performance trials or percentile estimates.
 
 ## Results actually observed
+
+### Main evaluation: 60 independent FLEURS clips
+
+Each language was evaluated in a separate sequential single-stream run using 20 distinct reference sentences from the pinned FLEURS test subset. All 60 completed with no failures. The earlier one-clip English pilot is excluded. Scores were recomputed from saved references/hypotheses and checked against the saved per-clip/run summaries.
+
+| Language | Clips | Corpus error rate | Median first text | Median total completion | Median final wait | Mean app CPU / peak app RSS |
+| --- | --- | --- | --- | --- | --- | --- |
+| English | 20 | WER 10.00% (44 / 440 words) | 7.13 s | 13.05 s | 3.18 s | 27.54% / 1,057.29 MiB |
+| Mandarin | 20 | CER 12.59% (84 / 667 characters) | 7.06 s | 13.94 s | 2.86 s | 28.94% / 1,057.28 MiB |
+| Indonesian | 20 | WER 23.43% (93 / 397 words) | 7.19 s | 14.80 s | 3.30 s | 31.12% / 1,060.07 MiB |
+
+CPU means are weighted by raw sampling intervals over the measured sessions, with 100% representing all four logical CPUs. App RSS combines the backend/model service and is not committed memory. Corpus error rates use total edits / total reference units. No common cross-language score is reported because WER and CER measure different units. Normalization does not equate number words/digits or simplified/traditional variants.
+
+Indonesian `id_id_test_017` produced unrelated English/Chinese text and WER 107.69% (14 edits, including 12 insertions, against 13 reference words). WER can exceed 100% and this failure of recognition quality remains included. The convenience subset and uncontrolled existing server state limit generalization; these runs are not controlled cold/warm experiments or concurrency measurements. See [the full evaluation summary](evaluation_results.md) and `results/evaluation/summary_60.json` for raw-run links, CPU/memory tables, ranges, and caveats.
+
+The following sections retain earlier development baselines as historical observations, not replacements for this 60-clip evaluation.
 
 ### Whole-file baseline
 
@@ -78,7 +94,13 @@ Sources: `results/benchmarks/benchmark_1streams_20261120T114954283360Z.json` and
 
 Two concurrent short streams completed, but sustainable real-time capacity was not demonstrated at one or two streams in these instrumented runs. Testing higher counts was stopped because CPU saturated and latency/backlog had already become excessive. This establishes a practical observed limit under the tested conditions, not the maximum possible capability after optimization.
 
+### Additional concurrency check with the FLEURS subset
+
+A later comparison used `samples/evaluation/english/001.wav` (10.56 seconds). One stream completed with first text 17.50 seconds, final wait 12.33 seconds, mean system CPU 63.5%, and peak application RSS 1,052.7 MiB. Two concurrent streams both completed with first text 14.71/23.31 seconds and final wait 24.36/26.76 seconds; mean system CPU was 84.2% and peak application RSS was 1,048.4 MiB. System CPU reached 100% in both runs. Total completion increased from 22.88 seconds to 34.92/37.32 seconds. Server/background state was not controlled, so the one earlier first-text result under concurrency is not an improvement claim. See [concurrency results](concurrency_results.md) for evidence and measurement boundaries. Sustainable real-time capacity remains unestablished; higher loads were not pursued given the existing latency and CPU observations.
+
 ## Accuracy and known recognition failures
+
+### Initial synthetic-sample baseline
 
 The synthetic Indonesian sample uses the source's [published reference](https://github.com/ARBO-TEAM/arboTTS#-audio-samples-listen-directly), not a transcript independently checked by a fluent listener. Exact user-pasted outputs are preserved in `evaluation/indonesian.json`.
 
@@ -89,11 +111,11 @@ The synthetic Indonesian sample uses the source's [published reference](https://
 
 Both scores normalize Unicode, case, punctuation, and symbols. Number-normalized scoring additionally equates only `14` and `empat belas`. The reference has 15 words; normalized whole-file output has one word error, while windowed output has three edits. WER details and normalization rules are saved in `results/baselines/indonesian_accuracy.json`. No general Indonesian accuracy claim follows from one synthetic clip.
 
-Repeated Indonesian output also hallucinated unrelated English text in the 4–8 second window. A later diagnostic completed with first text at 33.18 seconds and finalization at 29.71 seconds; its first ASR request took 29.26 seconds. These limitations are preserved in `results/baselines/indonesian_stream_diagnostic.json`. Window splitting is a plausible contributor to some errors, not an established sole cause. English and Mandarin quantitative reference comparisons remain pending; model-generated text must not be used as independent ground truth.
+Repeated Indonesian output also hallucinated unrelated English text in the 4–8 second window. A later diagnostic completed with first text at 33.18 seconds and finalization at 29.71 seconds; its first ASR request took 29.26 seconds. These limitations are preserved in `results/baselines/indonesian_stream_diagnostic.json`. Window splitting is a plausible contributor to some errors, not an established sole cause. The later FLEURS evaluation above provides reference comparisons for all three languages; model-generated text was not used as independent ground truth.
 
 ## Capacity estimates — not measured deployments
 
-The required sizing scenario uses the worse measured elapsed-throughput budget: approximately 9.054 reference logical CPU equivalents per continuously active call. It assumes 8-vCPU / 16-GiB servers, 70% target utilization, ideal scaling, and reference-equivalent per-vCPU performance. RAM is an assumed server allocation, not a measured requirement. The method charges the entire machine through stalls and finalization; it is not measured inference CPU-seconds and can overestimate resource needs considerably.
+The required sizing scenario uses the largest measured elapsed-throughput budget across four observations (the original and FLEURS one/two-stream pairs): approximately 9.054 reference logical CPU equivalents per continuously active call. The earlier slower run remains the largest, so incorporating the new pair leaves the table unchanged. The scenario assumes 8-vCPU / 16-GiB servers, 70% target utilization, ideal scaling, and reference-equivalent per-vCPU performance. RAM is an assumed server allocation, not a measured requirement. The method charges the entire machine through stalls and finalization; it is not measured inference CPU-seconds and can overestimate resource needs considerably. The 60 sequential accuracy runs are not counted as simultaneous-load evidence.
 
 | Call legs | Estimated vCPU | Estimated RAM (GiB) | Estimated servers |
 | --- | --- | --- | --- |
@@ -103,11 +125,11 @@ The required sizing scenario uses the worse measured elapsed-throughput budget: 
 | 500 | 6,472 | 12,944 | 809 |
 | 1,000 | 12,936 | 25,872 | 1,617 |
 
-These deliberately conservative throughput budgets are not efficient production sizing or validated real-time configurations. No such deployment was run. Adding aggregate servers does not automatically fix single-request latency. CPU equivalence, worker parallelism, sustained throughput, committed memory, and acceptable latency must be validated on target hardware. Formulas, assumptions, and exclusions are in [capacity_estimates.md](capacity_estimates.md) and can be regenerated with `python -m scripts.evaluation.estimate_capacity`.
+These deliberately conservative throughput budgets are not efficient production sizing or validated real-time configurations. No such deployment was run. Adding aggregate servers does not automatically fix single-request latency. CPU equivalence, worker parallelism, sustained throughput, committed memory, and acceptable latency must be validated on target hardware. Formulas, assumptions, and exclusions are in [capacity_estimates.md](capacity_estimates.md) and can be regenerated with `python -m scripts.evaluation.estimate_capacity`. The revised scenario is `results/evaluation/capacity_estimates.json`; the original baseline JSON is preserved.
 
 ## Reliability, bottlenecks, and improvements
 
-Thirteen Python and eight JavaScript automated tests passed. They cover WAV parsing, PCM validation, paced payload delivery, Stop, disconnects, ASR failure, queue overload, final-tail handling, scoring, and benchmark result handling, using simulated inference where appropriate. User-run browser checks passed for invalid format, Stop/fresh restart, backend failure/recovery, and model-service failure/recovery. See [reliability.md](reliability.md).
+Sixteen Python and eight JavaScript automated tests passed in the latest verification. They cover WAV parsing, PCM validation, paced payload delivery, Stop, disconnects, ASR failure, queue overload, final-tail handling, WER/CER/corpus scoring, and benchmark result handling, using simulated inference where appropriate. The installed environment also passed `pip check`; a clean-machine installation has not been demonstrated. User-run browser checks passed for invalid format, Stop/fresh restart, backend failure/recovery, and model-service failure/recovery. See [reliability.md](reliability.md).
 
 The C++ server guards inference with a mutex: concurrent calls share one inference slot. Per-call bounded queues control buffering but cannot increase model throughput. A future design would use independently warmed model processes, fair dispatch, admission limits, per-call result ordering, and load balancing. Thread and memory budgets must be explicit. The scaling diagram is proposed, not implemented. Python cancellation does not guarantee that an already-running C++ inference stops immediately.
 

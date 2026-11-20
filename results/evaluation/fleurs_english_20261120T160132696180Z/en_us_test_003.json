@@ -1,0 +1,607 @@
+{
+  "language": "english",
+  "sample_id": "en_us_test_003",
+  "source_manifest": "evaluation/fleurs/english.json",
+  "sample": {
+    "sample_id": "en_us_test_003",
+    "source_id": "1950",
+    "source_filename": "10167324587744183095.wav",
+    "raw_reference": "To the north and within easy reach is the romantic and fascinating town of Sintra and which was made famous to foreigners after a glowing account of its splendours recorded by Lord Byron.",
+    "reference": "to the north and within easy reach is the romantic and fascinating town of sintra and which was made famous to foreigners after a glowing account of its splendours recorded by lord byron",
+    "source_num_samples": 183360,
+    "speaker_gender": "FEMALE",
+    "archive_member": "test/10167324587744183095.wav",
+    "audio_file": "samples/evaluation/english/003.wav",
+    "reference_file": "samples/evaluation/english/003.txt",
+    "duration_seconds": 11.46,
+    "sample_rate": 16000,
+    "channels": 1,
+    "subtype": "PCM_16",
+    "num_samples": 183360,
+    "clipped_source_samples": 0,
+    "sha256_source_audio": "260bdd1a15e1d35bcc5d91667516ca3bc659285e10f94872182715bcd7880398",
+    "sha256_pcm16_wav": "b722d537c7eac36e3438f45e609676732ce4526b415d829347485a61030d6922"
+  },
+  "request_state": "subsequent request in this run; no automatic warm-up",
+  "stream": {
+    "stream": 1,
+    "success": true,
+    "events": [
+      {
+        "type": "transcript",
+        "segment": 1,
+        "text": "To the north, and within easy reach, is a romantic and fascinating town.",
+        "audio_start_seconds": 0.0,
+        "audio_end_seconds": 4.0,
+        "queue_wait_ms": 0.3,
+        "asr_request_ms": 3247.4,
+        "first_text_ms": 7150.2,
+        "client_elapsed_seconds": 7.151
+      },
+      {
+        "type": "transcript",
+        "segment": 2,
+        "text": "Cintra and which was made famous to foreigners after a glowing.",
+        "audio_start_seconds": 4.0,
+        "audio_end_seconds": 8.0,
+        "queue_wait_ms": 0.5,
+        "asr_request_ms": 3020.7,
+        "first_text_ms": 7150.2,
+        "client_elapsed_seconds": 10.937
+      },
+      {
+        "type": "transcript",
+        "segment": 3,
+        "text": "Account of its splendour, recorded by Lord Byron.",
+        "audio_start_seconds": 8.0,
+        "audio_end_seconds": 11.46,
+        "queue_wait_ms": 0.0,
+        "asr_request_ms": 2784.5,
+        "first_text_ms": 7150.2,
+        "client_elapsed_seconds": 14.26
+      },
+      {
+        "type": "complete",
+        "text": "To the north, and within easy reach, is a romantic and fascinating town. Cintra and which was made famous to foreigners after a glowing. Account of its splendour, recorded by Lord Byron.",
+        "audio_seconds": 11.46,
+        "first_text_ms": 7150.2,
+        "finalization_ms": 2784.8,
+        "client_elapsed_seconds": 14.26
+      }
+    ],
+    "configuration": {
+      "type": "ready",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "window_seconds": 4.0
+    },
+    "sending_seconds": 11.474,
+    "client_first_text_ms": 7151.4,
+    "client_finalization_ms": 2785.9,
+    "client_total_seconds": 14.26,
+    "text": "To the north, and within easy reach, is a romantic and fascinating town. Cintra and which was made famous to foreigners after a glowing. Account of its splendour, recorded by Lord Byron."
+  },
+  "accuracy": {
+    "metric": "WER",
+    "reference_units": 33,
+    "errors": 4,
+    "error_rate_percent": 12.12,
+    "substitutions": 3,
+    "deletions": 1,
+    "insertions": 0,
+    "edits": [
+      {
+        "type": "substitution",
+        "reference": "the",
+        "hypothesis": "a"
+      },
+      {
+        "type": "deletion",
+        "reference": "of"
+      },
+      {
+        "type": "substitution",
+        "reference": "sintra",
+        "hypothesis": "cintra"
+      },
+      {
+        "type": "substitution",
+        "reference": "splendours",
+        "hypothesis": "splendour"
+      }
+    ]
+  },
+  "resource_summary": {
+    "sampled_seconds": 14.264,
+    "system_cpu_mean_percent": 53.16,
+    "system_cpu_peak_percent": 80.0,
+    "application_cpu_mean_machine_percent": 30.11,
+    "application_cpu_peak_machine_percent": 51.58,
+    "application_rss_mean_mib": 1049.78,
+    "application_rss_peak_mib": 1055.95,
+    "asr_rss_peak_mib": 1030.56,
+    "minimum_available_ram_mib": 823.8,
+    "sampling_incomplete": false
+  },
+  "resource_samples": [
+    {
+      "elapsed_seconds": 0.512,
+      "system_cpu_percent": 35.8,
+      "available_ram_mib": 831.6,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.10546875,
+          "cpu_machine_percent": 0.725
+        },
+        "backend": {
+          "rss_mib": 24.5859375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 1.011,
+      "system_cpu_percent": 27.7,
+      "available_ram_mib": 823.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.10546875,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 24.59375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 1.515,
+      "system_cpu_percent": 64.3,
+      "available_ram_mib": 834.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.10546875,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 24.59375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 2.016,
+      "system_cpu_percent": 55.4,
+      "available_ram_mib": 863.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.10546875,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 24.59765625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 2.518,
+      "system_cpu_percent": 18.5,
+      "available_ram_mib": 869.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.10546875,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 24.59765625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 3.018,
+      "system_cpu_percent": 46.2,
+      "available_ram_mib": 852.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.10546875,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 24.60546875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 3.518,
+      "system_cpu_percent": 59.8,
+      "available_ram_mib": 860.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.10546875,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 24.60546875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 4.015,
+      "system_cpu_percent": 33.3,
+      "available_ram_mib": 843.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.10546875,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 24.7421875,
+          "cpu_machine_percent": 5.475
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 4.519,
+      "system_cpu_percent": 56.6,
+      "available_ram_mib": 844.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.921875,
+          "cpu_machine_percent": 33.6
+        },
+        "backend": {
+          "rss_mib": 25.09375,
+          "cpu_machine_percent": 6.25
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 5.011,
+      "system_cpu_percent": 70.3,
+      "available_ram_mib": 838.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.98046875,
+          "cpu_machine_percent": 49.225
+        },
+        "backend": {
+          "rss_mib": 25.15234375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 5.516,
+      "system_cpu_percent": 60.2,
+      "available_ram_mib": 840.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1022.15625,
+          "cpu_machine_percent": 50.0
+        },
+        "backend": {
+          "rss_mib": 25.18359375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 6.039,
+      "system_cpu_percent": 61.3,
+      "available_ram_mib": 849.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1026.671875,
+          "cpu_machine_percent": 50.825
+        },
+        "backend": {
+          "rss_mib": 25.25390625,
+          "cpu_machine_percent": 0.75
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 6.543,
+      "system_cpu_percent": 64.1,
+      "available_ram_mib": 849.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.38671875,
+          "cpu_machine_percent": 47.7
+        },
+        "backend": {
+          "rss_mib": 25.28125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 7.064,
+      "system_cpu_percent": 75.0,
+      "available_ram_mib": 849.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1030.5625,
+          "cpu_machine_percent": 46.925
+        },
+        "backend": {
+          "rss_mib": 25.38671875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 7.576,
+      "system_cpu_percent": 27.8,
+      "available_ram_mib": 848.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.30859375,
+          "cpu_machine_percent": 13.65
+        },
+        "backend": {
+          "rss_mib": 25.40625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 8.09,
+      "system_cpu_percent": 27.1,
+      "available_ram_mib": 849.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.30859375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 25.90625,
+          "cpu_machine_percent": 8.325
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 8.598,
+      "system_cpu_percent": 51.9,
+      "available_ram_mib": 853.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1030.04296875,
+          "cpu_machine_percent": 39.05
+        },
+        "backend": {
+          "rss_mib": 23.23046875,
+          "cpu_machine_percent": 3.9
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 9.105,
+      "system_cpu_percent": 66.9,
+      "available_ram_mib": 848.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1030.1015625,
+          "cpu_machine_percent": 49.975
+        },
+        "backend": {
+          "rss_mib": 23.296875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 9.608,
+      "system_cpu_percent": 55.5,
+      "available_ram_mib": 866.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1023.0234375,
+          "cpu_machine_percent": 50.0
+        },
+        "backend": {
+          "rss_mib": 23.34765625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 10.113,
+      "system_cpu_percent": 69.5,
+      "available_ram_mib": 854.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.3828125,
+          "cpu_machine_percent": 47.65
+        },
+        "backend": {
+          "rss_mib": 23.47265625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 10.62,
+      "system_cpu_percent": 55.6,
+      "available_ram_mib": 854.6,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.7421875,
+          "cpu_machine_percent": 48.55
+        },
+        "backend": {
+          "rss_mib": 23.55859375,
+          "cpu_machine_percent": 0.775
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 11.121,
+      "system_cpu_percent": 50.0,
+      "available_ram_mib": 849.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.14453125,
+          "cpu_machine_percent": 36.725
+        },
+        "backend": {
+          "rss_mib": 23.65625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 11.637,
+      "system_cpu_percent": 15.2,
+      "available_ram_mib": 858.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.14453125,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 23.78515625,
+          "cpu_machine_percent": 7.575
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 12.142,
+      "system_cpu_percent": 57.0,
+      "available_ram_mib": 849.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1030.4375,
+          "cpu_machine_percent": 41.4
+        },
+        "backend": {
+          "rss_mib": 23.78515625,
+          "cpu_machine_percent": 3.125
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 12.65,
+      "system_cpu_percent": 69.4,
+      "available_ram_mib": 864.6,
+      "roles": {
+        "asr": {
+          "rss_mib": 1019.66015625,
+          "cpu_machine_percent": 51.55
+        },
+        "backend": {
+          "rss_mib": 23.78515625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 13.154,
+      "system_cpu_percent": 61.7,
+      "available_ram_mib": 860.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 1024.08984375,
+          "cpu_machine_percent": 48.55
+        },
+        "backend": {
+          "rss_mib": 23.78515625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 13.658,
+      "system_cpu_percent": 73.1,
+      "available_ram_mib": 850.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.86328125,
+          "cpu_machine_percent": 47.65
+        },
+        "backend": {
+          "rss_mib": 23.78515625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 14.164,
+      "system_cpu_percent": 74.3,
+      "available_ram_mib": 852.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.1640625,
+          "cpu_machine_percent": 50.0
+        },
+        "backend": {
+          "rss_mib": 23.78515625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 14.264,
+      "system_cpu_percent": 80.0,
+      "available_ram_mib": 855.7,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.890625,
+          "cpu_machine_percent": 39.075
+        },
+        "backend": {
+          "rss_mib": 23.7890625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    }
+  ],
+  "monitored_processes": [
+    {
+      "pid": 15580,
+      "role": "backend"
+    },
+    {
+      "pid": 18424,
+      "role": "backend"
+    },
+    {
+      "pid": 22892,
+      "role": "asr"
+    }
+  ]
+}

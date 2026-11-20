@@ -45,7 +45,7 @@ Results folders:
 
 - `results/baselines/`: initial synthetic-sample WER, manually supplied diagnostic observations, and provisional capacity budgets.
 - `results/benchmarks/`: actual instrumented model runs; future benchmark output defaults here.
-- `results/evaluation/`: reserved for independent FLEURS batch evaluation. A batch runner is not implemented yet; downloading clips is not the same as evaluating them.
+- `results/evaluation/`: independent FLEURS runs from `python -m scripts.evaluation.run_samples`; each run has a new folder. A pilot and all three 20-clip language runs completed. `python -m scripts.evaluation.summarize_samples` verifies saved scores and rebuilds the 60-clip summary without inference.
 
 ## Dependencies and third-party runtime
 

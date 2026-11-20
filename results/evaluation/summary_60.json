@@ -1,0 +1,130 @@
+{
+  "scope": "Three sequential single-stream runs, 20 distinct FLEURS test sentences per language; English pilot excluded. Not a concurrency test or general model accuracy benchmark.",
+  "method": "Recomputed corpus scores from saved references/hypotheses and validated them against per-clip and saved run summaries. CPU/RSS means weighted by raw sampling intervals, excluding gaps between clips. Latencies summarized per clip. WER and CER are separate metrics; no combined cross-language accuracy score is meaningful.",
+  "limitations": "Server state was not controlled; no automatic warm-up or idle baseline was collected. Background system CPU and memory pressure vary. RSS is not committed memory. Each sample was run once; clips differ in length. This is a convenience subset, not a representative population sample. These results do not replace separate concurrency tests or independently establish capacity.",
+  "languages": {
+    "english": {
+      "attempted": 20,
+      "completed": 20,
+      "failed": 0,
+      "metric": "WER",
+      "total_reference_units_scored": 440,
+      "total_edits": 44,
+      "corpus_error_rate_percent": 10.0,
+      "accuracy_scope": "Completed clips only; failed clips are unscored and counted separately. Empty completed hypotheses are scored as deletions. No failed clip is silently dropped.",
+      "latency_completed_clips": {
+        "client_first_text_ms": {
+          "count": 20,
+          "median": 7133.799999999999,
+          "min": 6550.8,
+          "max": 14190.5
+        },
+        "client_finalization_ms": {
+          "count": 20,
+          "median": 3179.9,
+          "min": 2342.5,
+          "max": 9987.0
+        },
+        "client_total_seconds": {
+          "count": 20,
+          "median": 13.048,
+          "min": 8.404,
+          "max": 23.895
+        }
+      },
+      "source_run": "results/evaluation/fleurs_english_20261120T160132696180Z",
+      "audio_seconds": 188.6,
+      "resource_sampled_seconds": 264.853,
+      "system_cpu_time_weighted_mean_percent": 61.9,
+      "system_cpu_sample_peak_percent": 100.0,
+      "application_cpu_time_weighted_mean_machine_percent": 27.54,
+      "application_cpu_sample_peak_machine_percent": 52.35,
+      "application_rss_time_weighted_mean_mib": 1046.0,
+      "application_rss_sample_peak_mib": 1057.29,
+      "asr_rss_sample_peak_mib": 1031.58,
+      "sampling_incomplete": false
+    },
+    "mandarin": {
+      "attempted": 20,
+      "completed": 20,
+      "failed": 0,
+      "metric": "CER",
+      "total_reference_units_scored": 667,
+      "total_edits": 84,
+      "corpus_error_rate_percent": 12.59,
+      "accuracy_scope": "Completed clips only; failed clips are unscored and counted separately. Empty completed hypotheses are scored as deletions. No failed clip is silently dropped.",
+      "latency_completed_clips": {
+        "client_first_text_ms": {
+          "count": 20,
+          "median": 7062.25,
+          "min": 6597.9,
+          "max": 11090.9
+        },
+        "client_finalization_ms": {
+          "count": 20,
+          "median": 2859.05,
+          "min": 2329.8,
+          "max": 7322.1
+        },
+        "client_total_seconds": {
+          "count": 20,
+          "median": 13.9445,
+          "min": 8.485,
+          "max": 20.851
+        }
+      },
+      "source_run": "results/evaluation/fleurs_mandarin_20261120T161549755155Z",
+      "audio_seconds": 214.54,
+      "resource_sampled_seconds": 276.505,
+      "system_cpu_time_weighted_mean_percent": 54.32,
+      "system_cpu_sample_peak_percent": 100.0,
+      "application_cpu_time_weighted_mean_machine_percent": 28.94,
+      "application_cpu_sample_peak_machine_percent": 73.25,
+      "application_rss_time_weighted_mean_mib": 1047.56,
+      "application_rss_sample_peak_mib": 1057.28,
+      "asr_rss_sample_peak_mib": 1031.04,
+      "sampling_incomplete": false
+    },
+    "indonesian": {
+      "attempted": 20,
+      "completed": 20,
+      "failed": 0,
+      "metric": "WER",
+      "total_reference_units_scored": 397,
+      "total_edits": 93,
+      "corpus_error_rate_percent": 23.43,
+      "accuracy_scope": "Completed clips only; failed clips are unscored and counted separately. Empty completed hypotheses are scored as deletions. No failed clip is silently dropped.",
+      "latency_completed_clips": {
+        "client_first_text_ms": {
+          "count": 20,
+          "median": 7190.7,
+          "min": 6855.3,
+          "max": 11653.7
+        },
+        "client_finalization_ms": {
+          "count": 20,
+          "median": 3297.3,
+          "min": 2571.4,
+          "max": 7083.9
+        },
+        "client_total_seconds": {
+          "count": 20,
+          "median": 14.7965,
+          "min": 8.644,
+          "max": 25.146
+        }
+      },
+      "source_run": "results/evaluation/fleurs_indonesian_20261120T162915061589Z",
+      "audio_seconds": 242.22,
+      "resource_sampled_seconds": 312.356,
+      "system_cpu_time_weighted_mean_percent": 53.66,
+      "system_cpu_sample_peak_percent": 100.0,
+      "application_cpu_time_weighted_mean_machine_percent": 31.12,
+      "application_cpu_sample_peak_machine_percent": 58.17,
+      "application_rss_time_weighted_mean_mib": 1046.43,
+      "application_rss_sample_peak_mib": 1060.07,
+      "asr_rss_sample_peak_mib": 1032.41,
+      "sampling_incomplete": false
+    }
+  }
+}

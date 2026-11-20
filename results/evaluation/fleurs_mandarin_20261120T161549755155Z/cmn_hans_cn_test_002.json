@@ -1,0 +1,491 @@
+{
+  "language": "mandarin",
+  "sample_id": "cmn_hans_cn_test_002",
+  "source_manifest": "evaluation/fleurs/mandarin.json",
+  "sample": {
+    "sample_id": "cmn_hans_cn_test_002",
+    "source_id": "2006",
+    "source_filename": "10040380210557600780.wav",
+    "raw_reference": "钙、钾等元素属于金属，银和金等元素当然也是金属。",
+    "reference": "钙 钾 等 元 素 属 于 金 属 银 和 金 等 元 素 当 然 也 是 金 属",
+    "source_num_samples": 132480,
+    "speaker_gender": "MALE",
+    "archive_member": "test/10040380210557600780.wav",
+    "audio_file": "samples/evaluation/mandarin/002.wav",
+    "reference_file": "samples/evaluation/mandarin/002.txt",
+    "duration_seconds": 8.28,
+    "sample_rate": 16000,
+    "channels": 1,
+    "subtype": "PCM_16",
+    "num_samples": 132480,
+    "clipped_source_samples": 0,
+    "sha256_source_audio": "b39d2c84aefada280b73a9ab439726d370d45e5a75bd05f0a90153288ea4561b",
+    "sha256_pcm16_wav": "d2ff70aa3a9b965bd2cab664852f2b5eb90d02dca4ed9066686d926152ade514"
+  },
+  "request_state": "subsequent request in this run; no automatic warm-up",
+  "stream": {
+    "stream": 1,
+    "success": true,
+    "events": [
+      {
+        "type": "transcript",
+        "segment": 1,
+        "text": "钙、钾等元素属于金属。银。",
+        "audio_start_seconds": 0.0,
+        "audio_end_seconds": 4.0,
+        "queue_wait_ms": 0.3,
+        "asr_request_ms": 2926.6,
+        "first_text_ms": 6840.4,
+        "client_elapsed_seconds": 6.842
+      },
+      {
+        "type": "transcript",
+        "segment": 2,
+        "text": "和金等元素，当然也是金属。",
+        "audio_start_seconds": 4.0,
+        "audio_end_seconds": 8.0,
+        "queue_wait_ms": 0.3,
+        "asr_request_ms": 2727.0,
+        "first_text_ms": 6840.4,
+        "client_elapsed_seconds": 10.618
+      },
+      {
+        "type": "transcript",
+        "segment": 3,
+        "text": "",
+        "audio_start_seconds": 8.0,
+        "audio_end_seconds": 8.28,
+        "queue_wait_ms": 2334.6,
+        "asr_request_ms": 755.4,
+        "first_text_ms": 6840.4,
+        "client_elapsed_seconds": 11.373
+      },
+      {
+        "type": "complete",
+        "text": "钙、钾等元素属于金属。银。 和金等元素，当然也是金属。",
+        "audio_seconds": 8.28,
+        "first_text_ms": 6840.4,
+        "finalization_ms": 3090.2,
+        "client_elapsed_seconds": 11.373
+      }
+    ],
+    "configuration": {
+      "type": "ready",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "window_seconds": 4.0
+    },
+    "sending_seconds": 8.282,
+    "client_first_text_ms": 6842.0,
+    "client_finalization_ms": 3090.9,
+    "client_total_seconds": 11.373,
+    "text": "钙、钾等元素属于金属。银。 和金等元素，当然也是金属。"
+  },
+  "accuracy": {
+    "metric": "CER",
+    "reference_units": 21,
+    "errors": 0,
+    "error_rate_percent": 0.0,
+    "substitutions": 0,
+    "deletions": 0,
+    "insertions": 0,
+    "edits": []
+  },
+  "resource_summary": {
+    "sampled_seconds": 11.386,
+    "system_cpu_mean_percent": 39.94,
+    "system_cpu_peak_percent": 79.8,
+    "application_cpu_mean_machine_percent": 26.44,
+    "application_cpu_peak_machine_percent": 51.55,
+    "application_rss_mean_mib": 1047.52,
+    "application_rss_peak_mib": 1052.08,
+    "asr_rss_peak_mib": 1029.5,
+    "minimum_available_ram_mib": 1054.2,
+    "sampling_incomplete": false
+  },
+  "resource_samples": [
+    {
+      "elapsed_seconds": 0.518,
+      "system_cpu_percent": 28.0,
+      "available_ram_mib": 1374.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1024.02734375,
+          "cpu_machine_percent": 1.35
+        },
+        "backend": {
+          "rss_mib": 21.10546875,
+          "cpu_machine_percent": 0.65
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 1.016,
+      "system_cpu_percent": 22.7,
+      "available_ram_mib": 1357.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1024.02734375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 21.15625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 1.529,
+      "system_cpu_percent": 38.6,
+      "available_ram_mib": 1322.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 1024.02734375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 21.24609375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 2.029,
+      "system_cpu_percent": 21.7,
+      "available_ram_mib": 1285.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1024.02734375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 21.34375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 2.529,
+      "system_cpu_percent": 7.8,
+      "available_ram_mib": 1280.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1024.02734375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 21.40234375,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 3.023,
+      "system_cpu_percent": 20.6,
+      "available_ram_mib": 1275.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1024.02734375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 21.41796875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 3.52,
+      "system_cpu_percent": 16.8,
+      "available_ram_mib": 1217.8,
+      "roles": {
+        "asr": {
+          "rss_mib": 1024.02734375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 21.55078125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 4.021,
+      "system_cpu_percent": 15.8,
+      "available_ram_mib": 1199.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1024.02734375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 21.921875,
+          "cpu_machine_percent": 4.7
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 4.525,
+      "system_cpu_percent": 61.9,
+      "available_ram_mib": 1165.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 1025.08984375,
+          "cpu_machine_percent": 33.6
+        },
+        "backend": {
+          "rss_mib": 22.453125,
+          "cpu_machine_percent": 6.25
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 5.016,
+      "system_cpu_percent": 57.9,
+      "available_ram_mib": 1155.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 1025.21875,
+          "cpu_machine_percent": 47.65
+        },
+        "backend": {
+          "rss_mib": 22.51171875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 5.525,
+      "system_cpu_percent": 60.6,
+      "available_ram_mib": 1141.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1021.953125,
+          "cpu_machine_percent": 51.55
+        },
+        "backend": {
+          "rss_mib": 22.51953125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 6.013,
+      "system_cpu_percent": 53.2,
+      "available_ram_mib": 1125.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 1026.13671875,
+          "cpu_machine_percent": 48.45
+        },
+        "backend": {
+          "rss_mib": 22.53125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 6.515,
+      "system_cpu_percent": 79.8,
+      "available_ram_mib": 1086.1,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.8515625,
+          "cpu_machine_percent": 49.225
+        },
+        "backend": {
+          "rss_mib": 22.53125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 7.016,
+      "system_cpu_percent": 46.9,
+      "available_ram_mib": 1087.3,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.2734375,
+          "cpu_machine_percent": 39.05
+        },
+        "backend": {
+          "rss_mib": 22.54296875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 7.528,
+      "system_cpu_percent": 8.3,
+      "available_ram_mib": 1076.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.2734375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 22.546875,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 8.042,
+      "system_cpu_percent": 7.6,
+      "available_ram_mib": 1091.0,
+      "roles": {
+        "asr": {
+          "rss_mib": 1028.2734375,
+          "cpu_machine_percent": 0.0
+        },
+        "backend": {
+          "rss_mib": 23.27734375,
+          "cpu_machine_percent": 7.025
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 8.531,
+      "system_cpu_percent": 54.0,
+      "available_ram_mib": 1069.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.02734375,
+          "cpu_machine_percent": 38.275
+        },
+        "backend": {
+          "rss_mib": 22.578125,
+          "cpu_machine_percent": 3.9
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 9.037,
+      "system_cpu_percent": 53.9,
+      "available_ram_mib": 1079.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.0859375,
+          "cpu_machine_percent": 49.225
+        },
+        "backend": {
+          "rss_mib": 22.578125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 9.544,
+      "system_cpu_percent": 53.0,
+      "available_ram_mib": 1076.5,
+      "roles": {
+        "asr": {
+          "rss_mib": 1022.66796875,
+          "cpu_machine_percent": 49.975
+        },
+        "backend": {
+          "rss_mib": 22.578125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 10.051,
+      "system_cpu_percent": 53.5,
+      "available_ram_mib": 1074.9,
+      "roles": {
+        "asr": {
+          "rss_mib": 1027.453125,
+          "cpu_machine_percent": 49.225
+        },
+        "backend": {
+          "rss_mib": 22.578125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 10.555,
+      "system_cpu_percent": 60.4,
+      "available_ram_mib": 1073.4,
+      "roles": {
+        "asr": {
+          "rss_mib": 1029.50390625,
+          "cpu_machine_percent": 48.45
+        },
+        "backend": {
+          "rss_mib": 22.578125,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 11.061,
+      "system_cpu_percent": 48.8,
+      "available_ram_mib": 1067.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 1018.52734375,
+          "cpu_machine_percent": 27.25
+        },
+        "backend": {
+          "rss_mib": 22.65625,
+          "cpu_machine_percent": 12.1
+        }
+      },
+      "unreadable_pids": []
+    },
+    {
+      "elapsed_seconds": 11.386,
+      "system_cpu_percent": 52.4,
+      "available_ram_mib": 1054.2,
+      "roles": {
+        "asr": {
+          "rss_mib": 1020.9140625,
+          "cpu_machine_percent": 50.025
+        },
+        "backend": {
+          "rss_mib": 22.65625,
+          "cpu_machine_percent": 0.0
+        }
+      },
+      "unreadable_pids": []
+    }
+  ],
+  "monitored_processes": [
+    {
+      "pid": 15580,
+      "role": "backend"
+    },
+    {
+      "pid": 18424,
+      "role": "backend"
+    },
+    {
+      "pid": 22892,
+      "role": "asr"
+    }
+  ]
+}
