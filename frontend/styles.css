@@ -6,13 +6,22 @@ main { max-width: 840px; padding: 3.5rem 1.25rem; margin: auto; }
 h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; margin: .75rem 0; }
 header { margin-bottom: 2rem; }
 header > p:last-child, #format-help { color: #4d6078; }
-section { background: white; border: 1px solid #ccd8e7; border-radius: 16px; padding: 1.75rem; box-shadow: 0 8px 30px #192b4208; }
+section { background: white; border: 1px solid #ccd8e7; border-radius: 16px; padding: 1.75rem; margin-bottom: 1.5rem; box-shadow: 0 8px 30px #192b4208; }
 h2 { margin: 0 0 1rem; font-size: 1.25rem; }
 label { font-weight: 600; }
 #format-help { margin-top: .25rem; }
 input { max-width: 100%; font: inherit; }
 input::file-selector-button { font: inherit; border: 0; border-radius: 6px; padding: .65rem 1rem; margin-right: .75rem; background: #234f91; color: white; cursor: pointer; }
 input:focus-visible { outline: 3px solid #3071d1; outline-offset: 5px; }
+button:focus-visible { outline: 3px solid #3071d1; outline-offset: 4px; }
+button { font: inherit; border: 1px solid #234f91; border-radius: 6px; padding: .65rem 1rem; background: #234f91; color: white; cursor: pointer; }
+button.secondary { color: #234f91; background: white; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.controls { display: flex; gap: .75rem; flex-wrap: wrap; margin: 1.5rem 0; }
+progress { display: block; width: 100%; height: 1rem; accent-color: #234f91; margin-top: .5rem; }
+#progress-text, .note { color: #4d6078; font-size: .875rem; }
+#transcript { min-height: 5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.metrics > div { grid-template-columns: minmax(9rem, 1fr) 1fr; }
 #status { margin: 1.5rem 0 0; font-weight: 600; }
 #status[data-error="true"] { color: #ad2635; }
 dl { border-top: 1px solid #dce4ef; padding-top: 1rem; }

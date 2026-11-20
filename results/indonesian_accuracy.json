@@ -1,0 +1,127 @@
+{
+  "sample": {
+    "language": "Indonesian",
+    "audio_file": "samples/indonesian_16k.wav",
+    "audio_type": "synthetic speech",
+    "source_url": "https://github.com/ARBO-TEAM/arboTTS#-audio-samples-listen-directly",
+    "source_audio_url": "https://raw.githubusercontent.com/ARBO-TEAM/arboTTS/main/examples/audio/id_berita_pasar.wav",
+    "reference_status": "Published reference; not independently checked by a fluent listener.",
+    "reference": "Harga beras medium di pasar tradisional mencapai empat belas ribu rupiah per kilogram hari ini.",
+    "number_equivalences": {
+      "14": "empat belas"
+    },
+    "hypotheses": [
+      {
+        "name": "cpp_whole_file",
+        "provenance": "Exact CLI transcript pasted by the user.",
+        "text": "harga beras medyoeng di pasar tradisional mencapai 14 ribu rupiah per kilogram hari ini."
+      },
+      {
+        "name": "browser_windowed",
+        "provenance": "Exact browser transcript pasted by the user.",
+        "text": "harga beras medyoeng di pasar tradisional mencapai empat belas ribu rupiah per kilo kean hari ini"
+      }
+    ]
+  },
+  "method": "WER = (substitutions + deletions + insertions) / reference words. Both scores ignore case, punctuation and symbols and apply Unicode NFKC. Only the number-normalized score additionally applies the listed sample-specific number equivalences. No model inference is run.",
+  "limitation": "One synthetic clip and a published reference do not establish general Indonesian accuracy. Error counts can depend on alignment tie-breaking; total edit distance is minimal.",
+  "results": [
+    {
+      "name": "cpp_whole_file",
+      "provenance": "Exact CLI transcript pasted by the user.",
+      "status": "scored",
+      "basic": {
+        "reference_words": 15,
+        "errors": 3,
+        "substitution": 2,
+        "deletion": 1,
+        "insertion": 0,
+        "wer_percent": 20.0,
+        "edits": [
+          {
+            "type": "substitution",
+            "reference": "medium",
+            "hypothesis": "medyoeng"
+          },
+          {
+            "type": "deletion",
+            "reference": "empat"
+          },
+          {
+            "type": "substitution",
+            "reference": "belas",
+            "hypothesis": "14"
+          }
+        ]
+      },
+      "number_normalized": {
+        "reference_words": 15,
+        "errors": 1,
+        "substitution": 1,
+        "deletion": 0,
+        "insertion": 0,
+        "wer_percent": 6.67,
+        "edits": [
+          {
+            "type": "substitution",
+            "reference": "medium",
+            "hypothesis": "medyoeng"
+          }
+        ]
+      }
+    },
+    {
+      "name": "browser_windowed",
+      "provenance": "Exact browser transcript pasted by the user.",
+      "status": "scored",
+      "basic": {
+        "reference_words": 15,
+        "errors": 3,
+        "substitution": 2,
+        "deletion": 0,
+        "insertion": 1,
+        "wer_percent": 20.0,
+        "edits": [
+          {
+            "type": "substitution",
+            "reference": "medium",
+            "hypothesis": "medyoeng"
+          },
+          {
+            "type": "insertion",
+            "hypothesis": "kilo"
+          },
+          {
+            "type": "substitution",
+            "reference": "kilogram",
+            "hypothesis": "kean"
+          }
+        ]
+      },
+      "number_normalized": {
+        "reference_words": 15,
+        "errors": 3,
+        "substitution": 2,
+        "deletion": 0,
+        "insertion": 1,
+        "wer_percent": 20.0,
+        "edits": [
+          {
+            "type": "substitution",
+            "reference": "medium",
+            "hypothesis": "medyoeng"
+          },
+          {
+            "type": "insertion",
+            "hypothesis": "kilo"
+          },
+          {
+            "type": "substitution",
+            "reference": "kilogram",
+            "hypothesis": "kean"
+          }
+        ]
+      }
+    }
+  ]
+}

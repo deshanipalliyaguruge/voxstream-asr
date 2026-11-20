@@ -1,0 +1,22 @@
+{
+  "language": "Indonesian",
+  "audio_file": "samples/indonesian_16k.wav",
+  "audio_type": "synthetic speech",
+  "source_url": "https://github.com/ARBO-TEAM/arboTTS#-audio-samples-listen-directly",
+  "source_audio_url": "https://raw.githubusercontent.com/ARBO-TEAM/arboTTS/main/examples/audio/id_berita_pasar.wav",
+  "reference_status": "Published reference; not independently checked by a fluent listener.",
+  "reference": "Harga beras medium di pasar tradisional mencapai empat belas ribu rupiah per kilogram hari ini.",
+  "number_equivalences": {"14": "empat belas"},
+  "hypotheses": [
+    {
+      "name": "cpp_whole_file",
+      "provenance": "Exact CLI transcript pasted by the user.",
+      "text": "harga beras medyoeng di pasar tradisional mencapai 14 ribu rupiah per kilogram hari ini."
+    },
+    {
+      "name": "browser_windowed",
+      "provenance": "Exact browser transcript pasted by the user.",
+      "text": "harga beras medyoeng di pasar tradisional mencapai empat belas ribu rupiah per kilo kean hari ini"
+    }
+  ]
+}

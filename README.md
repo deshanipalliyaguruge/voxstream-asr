@@ -9,10 +9,10 @@ Work in progress: a multilingual speech-to-text application using Qwen3-ASR on C
 - FastAPI backend and ASR connectivity health checks implemented.
 - Paced WebSocket audio delivery verified (15.05 seconds of audio sent in 15.06 seconds).
 - WebSocket-to-ASR integration verified with four-second windows, a bounded queue, transcript events, and end-of-stream flushing.
-- Initial browser UI supports WAV selection and validates 16 kHz mono PCM16 input. Browser streaming controls are pending.
+- Browser UI supports validated WAV selection, Start/Stop, paced 100 ms PCM chunks, live transcript display, sending progress, and latency metrics. Browser transcription completed for English, Mandarin, and a synthetic Indonesian sample.
 - Python PCM-to-WAV client successfully calls the C++ transcription endpoint.
 
-Browser streaming controls, Mandarin and Indonesian demos, accuracy evaluation, resource monitoring, concurrency tests, sizing estimates, and the final report remain to be completed. This is not yet a complete assignment submission.
+Longer Mandarin/Indonesian progressive demos, broader accuracy evaluation, resource monitoring, concurrency tests, sizing estimates, and the final report remain to be completed. This is not yet a complete assignment submission.
 
 ## Components
 
@@ -142,7 +142,15 @@ To open the initial file-validation UI, run this in a free terminal from the pro
 python -m http.server 3000 --bind 127.0.0.1 --directory frontend
 ```
 
-Open `http://127.0.0.1:3000` and select a prepared PCM16 WAV. The UI currently validates the file and shows its duration; it does not send audio yet. No Node dependencies are required.
+Open `http://127.0.0.1:3000` and select a prepared PCM16 WAV. With both backend services running, click **Start transcription**. The browser sends the WAV's PCM payload in paced 100 ms chunks to port 8000 and displays transcript segments and timings. **Stop** closes the session immediately and keeps any partial text; it does not finalize remaining audio. Keep the tab active during sending. No Node dependencies are required.
+
+Browser first-text latency runs from the first audio send to the first received nonempty transcript. Browser finalization latency runs from sending `end` to receiving `complete`. The latest ASR request duration is reported by the backend and includes its HTTP round trip to the C++ service. Browser connection errors and unexpected disconnections are displayed as errors; they are not marked as completed transcriptions.
+
+Client pacing, cancellation, and disconnect checks use a simulated WebSocket:
+
+```powershell
+node --test tests/stream-client.test.mjs
+```
 
 In a third terminal with the virtual environment active:
 
@@ -189,6 +197,28 @@ An RTF below one for a full file does not establish streaming latency or concurr
 With 100 ms delivery chunks and four-second inference windows, a 15.05125-second sample was sent in approximately 15.06 seconds. The first observed run returned its first text after 31.89 seconds and finished 29.84 seconds after audio ended; its first ASR request took 27.99 seconds. A repeat with the services kept running returned first text after 8.01 seconds and finished 2.77 seconds after audio ended. In that repeat, three segments arrived before sending finished; ASR requests took 4.10, 3.08, 2.99, and 2.77 seconds, and maximum observed queue wait was approximately 106 ms. These observations suggest a startup or machine-state effect, but do not establish its cause or repeatable latency guarantees. Multi-stream capacity and reference-based accuracy are still unmeasured.
 
 ## Third-party code and repository contents
+
+### Indonesian accuracy baseline
+
+`evaluation/indonesian.json` preserves the source's published reference and the exact whole-file CLI and windowed browser outputs pasted by the user. The sample is synthetic speech from [ArboTTS](https://github.com/ARBO-TEAM/arboTTS#-audio-samples-listen-directly); its reference has not been independently checked by a fluent listener.
+
+Run the standard-library scorer from the project root:
+
+```powershell
+python -m backend.evaluate_accuracy
+python -m unittest backend.test_accuracy -v
+```
+
+Results, normalization rules, and edit details are saved in `results/indonesian_accuracy.json`. Both scores normalize case, punctuation/symbols, and Unicode. Number normalization additionally equates only `14` and `empat belas`, as declared explicitly for this sample.
+
+| Hypothesis | Basic WER | Number-normalized WER |
+| --- | --- | --- |
+| C++ whole-file | 20.00% | 6.67% |
+| Browser, four-second windows | 20.00% | 20.00% |
+
+The normalized whole-file result has one substitution in 15 reference words (`medium` to `medyoeng`). The windowed result has three word edits, including the split rendering of `kilogram`. These are comparisons with a published reference on one synthetic clip, not general language-accuracy estimates. The different scores do not by themselves prove that window boundaries caused the additional errors.
+
+### Sources
 
 - Main model: [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR), published by the Qwen team.
 - C++ runtime: [predict-woo/qwen3-asr.cpp](https://github.com/predict-woo/qwen3-asr.cpp), which includes GGML as a Git submodule.
