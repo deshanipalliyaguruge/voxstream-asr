@@ -1,5 +1,7 @@
 import httpx
-from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, WebSocket
+
+from backend.streaming import stream_transcription
 
 app = FastAPI(title="Tetherfi Streaming ASR Backend")
 
@@ -34,63 +36,4 @@ async def asr_health():
 
 @app.websocket("/ws/transcribe")
 async def transcribe_stream(websocket: WebSocket):
-    await websocket.accept()
-    received_bytes = 0
-
-    await websocket.send_json({
-        "type": "ready",
-        "sample_rate": 16000,
-        "channels": 1,
-        "sample_width": 2,
-    })
-
-    try:
-        while True:
-            message = await websocket.receive()
-
-            if message["type"] == "websocket.disconnect":
-                break
-
-            audio_chunk = message.get("bytes")
-
-            if audio_chunk is not None:
-                # PCM16 samples require two bytes per sample.
-                if (
-                    len(audio_chunk) == 0
-                    or len(audio_chunk) % 2 != 0
-                    or len(audio_chunk) > 32000
-                ):
-                    await websocket.send_json({
-                        "type": "error",
-                        "message": "Audio chunks must contain 1–1000 ms "
-                                   "of complete PCM16 samples.",
-                    })
-                    await websocket.close(code=1008)
-                    return
-
-                received_bytes += len(audio_chunk)
-
-                await websocket.send_json({
-                    "type": "audio_received",
-                    "received_bytes": received_bytes,
-                    "audio_seconds": received_bytes / 32000,
-                })
-
-            elif message.get("text") == "end":
-                await websocket.send_json({
-                    "type": "complete",
-                    "audio_seconds": received_bytes / 32000,
-                })
-                await websocket.close()
-                return
-
-            else:
-                await websocket.send_json({
-                    "type": "error",
-                    "message": "Send binary PCM audio or the text 'end'.",
-                })
-                await websocket.close(code=1008)
-                return
-
-    except WebSocketDisconnect:
-        return
+    await stream_transcription(websocket)

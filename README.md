@@ -7,16 +7,18 @@ Work in progress: a multilingual speech-to-text application using Qwen3-ASR on C
 - English transcription verified using Qwen3-ASR-0.6B with Python float32 inference and a quantized Q8 GGUF model.
 - Persistent C++ HTTP transcription service verified.
 - FastAPI backend and ASR connectivity health checks implemented.
-- WebSocket binary audio reception and end-of-stream messages verified.
+- Paced WebSocket audio delivery verified (15.05 seconds of audio sent in 15.06 seconds).
+- WebSocket-to-ASR integration verified with four-second windows, a bounded queue, transcript events, and end-of-stream flushing.
+- Initial browser UI supports WAV selection and validates 16 kHz mono PCM16 input. Browser streaming controls are pending.
 - Python PCM-to-WAV client successfully calls the C++ transcription endpoint.
 
-The WebSocket currently acknowledges audio bytes; it does not yet call ASR. Browser UI, paced file streaming, progressive transcription, Mandarin and Indonesian demos, accuracy evaluation, resource monitoring, concurrency tests, sizing estimates, and the final report remain to be implemented. This is not yet a complete assignment submission.
+Browser streaming controls, Mandarin and Indonesian demos, accuracy evaluation, resource monitoring, concurrency tests, sizing estimates, and the final report remain to be completed. This is not yet a complete assignment submission.
 
 ## Components
 
 ```text
 Implemented:
-WebSocket client --> FastAPI backend (audio receipt acknowledgements)
+WebSocket client --> FastAPI receiver --> bounded queue --> ASR worker
 Python ASR client --> C++ HTTP server --> Qwen3-ASR-0.6B Q8 --> transcript
 
 Planned integration:
@@ -24,7 +26,9 @@ Browser --> WebSocket --> FastAPI audio windows --> C++ ASR service
 Browser <-- transcript updates and latency <-- FastAPI
 ```
 
-Each WebSocket connection represents one call leg. The initial transport format is raw 16 kHz mono signed 16-bit little-endian PCM, with 100 ms chunks (3,200 bytes). These bytes do not include a WAV header. The ASR client wraps buffered PCM in a WAV container before sending it to the model service. Transport chunk duration and ASR inference window duration are separate settings; inference windows are not implemented yet.
+Each WebSocket connection represents one call leg. The initial transport format is raw 16 kHz mono signed 16-bit little-endian PCM, with 100 ms chunks (3,200 bytes). These bytes do not include a WAV header. The ASR client wraps buffered PCM in a WAV container before sending it to the model service. A separate worker transcribes non-overlapping four-second windows while the receiver continues accepting audio. The final shorter window is flushed on `end`. This is windowed transcription, not native stateful model streaming; words cut at window boundaries may lose context. The per-stream queue holds at most four pending windows, and sessions are limited to 600 seconds. Overload produces an error rather than unlimited buffering.
+
+Transcript events include the window's audio range, queue wait, and ASR HTTP request duration. `first_text_ms` measures from receipt of the first audio chunk to the first nonempty model result. `finalization_ms` measures from receipt of `end` to completion of all windows. These are backend timings and exclude result delivery to the browser.
 
 ## Project layout
 
@@ -32,9 +36,13 @@ Each WebSocket connection represents one call leg. The initial transport format 
 backend/
   main.py                 FastAPI health routes and WebSocket transport
   asr_client.py           PCM-to-WAV HTTP transcription client
+  streaming.py            Concurrent audio receiver and window transcription worker
   check_model.py          Python CPU model-loading check
   test_transcription.py   Python whole-file transcription baseline
   check_websocket.py      WebSocket transport smoke check
+  check_paced_stream.py   Send WAV audio in paced 100 ms chunks
+  test_streaming.py       Protocol checks with mocked inference
+frontend/                 Plain HTML/CSS/JavaScript UI and WAV parser
 external/qwen3-asr.cpp/    Third-party C++ runtime and build outputs (excluded)
 models/                   Converted model weights (excluded)
 samples/                  Local test audio
@@ -123,10 +131,18 @@ Leave this terminal running. Restart it after editing Python code.
 | --- | --- |
 | `http://127.0.0.1:8000/health` | Python service health |
 | `http://127.0.0.1:8000/health/asr` | Check C++ service readiness |
-| `ws://127.0.0.1:8000/ws/transcribe` | Receive binary audio and acknowledge its duration |
+| `ws://127.0.0.1:8000/ws/transcribe` | Receive PCM and return transcript segments, timings, and completion |
 | `http://127.0.0.1:8080/v1/audio/transcriptions` | C++ multipart WAV transcription endpoint |
 
 ## Verify the current implementation
+
+To open the initial file-validation UI, run this in a free terminal from the project root:
+
+```powershell
+python -m http.server 3000 --bind 127.0.0.1 --directory frontend
+```
+
+Open `http://127.0.0.1:3000` and select a prepared PCM16 WAV. The UI currently validates the file and shows its duration; it does not send audio yet. No Node dependencies are required.
 
 In a third terminal with the virtual environment active:
 
@@ -134,7 +150,17 @@ In a third terminal with the virtual environment active:
 python backend/check_websocket.py
 ```
 
-Expected events: `ready`, `audio_received` with `audio_seconds` equal to `0.1`, and `complete`. The check sends silence to verify transport, not speech recognition.
+Expected events include `ready`, `audio_received` with `audio_seconds` equal to `0.1`, a transcript event, and `complete`. The check sends silence, so its transcript is not an accuracy check. For a real paced stream, with a prepared sample and both services running:
+
+```powershell
+python backend/check_paced_stream.py
+```
+
+For protocol checks without model inference:
+
+```powershell
+python -m unittest backend.test_streaming -v
+```
 
 For transcription, supply a local `samples/english_16k.wav` file in 16 kHz mono PCM16 format:
 
@@ -157,6 +183,10 @@ These are single manually observed runs on the development machine, not repeated
 RTF is elapsed processing time divided by audio duration. Timing boundaries and machine conditions differ, so these rows are not a controlled speed comparison. Resampling alone cannot be credited for the change between Python runs. Matching English transcripts were observed across the tested Python and C++ runs; reference-based accuracy has not been measured. The C++ profiling table was empty, so the CLI elapsed time was measured with PowerShell `Measure-Command`.
 
 An RTF below one for a full file does not establish streaming latency or concurrent call capacity. CPU utilization, memory peaks, first-text latency, finalization latency, and multilingual accuracy remain to be measured.
+
+### Initial progressive-streaming observations
+
+With 100 ms delivery chunks and four-second inference windows, a 15.05125-second sample was sent in approximately 15.06 seconds. The first observed run returned its first text after 31.89 seconds and finished 29.84 seconds after audio ended; its first ASR request took 27.99 seconds. A repeat with the services kept running returned first text after 8.01 seconds and finished 2.77 seconds after audio ended. In that repeat, three segments arrived before sending finished; ASR requests took 4.10, 3.08, 2.99, and 2.77 seconds, and maximum observed queue wait was approximately 106 ms. These observations suggest a startup or machine-state effect, but do not establish its cause or repeatable latency guarantees. Multi-stream capacity and reference-based accuracy are still unmeasured.
 
 ## Third-party code and repository contents
 
