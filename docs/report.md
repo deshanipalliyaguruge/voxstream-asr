@@ -34,7 +34,7 @@ GPU backends were disabled for the C++ build. Python checks reported a CPU PyTor
 
 Audio delivery is paced independently of incoming transcript events. First-text latency is measured from first audio send to receipt of the first nonempty transcript. Finalization latency runs from sending `end` to receiving completion. Backend queue wait and ASR HTTP request durations are also recorded; an ASR request includes any waiting inside the C++ server.
 
-`backend/benchmark.py` sends actual paced streams and samples CPU/process RSS approximately every 0.5 seconds through finalization. System CPU includes unrelated applications. Application CPU is normalized across four logical CPUs. RSS sums detected ASR/backend processes, can double-count shared pages, and is not committed memory. There is no automatic warm-up. Runs are short observations, not repeated controlled performance trials or percentile estimates.
+`scripts/benchmarks/benchmark.py` sends actual paced streams and samples CPU/process RSS approximately every 0.5 seconds through finalization. System CPU includes unrelated applications. Application CPU is normalized across four logical CPUs. RSS sums detected ASR/backend processes, can double-count shared pages, and is not committed memory. There is no automatic warm-up. Runs are short observations, not repeated controlled performance trials or percentile estimates.
 
 ## Results actually observed
 
@@ -74,7 +74,7 @@ The longer fixtures repeat existing speech five times with 250 ms pauses; they d
 | Finalization | 19.02 s | 38.48–41.52 s |
 | Longest client completion time | 34.07 s | 56.58 s |
 
-Sources: `results/benchmark_1streams_20261120T114954283360Z.json` and `results/benchmark_2streams_20261120T115421062245Z.json`. Resource sampling was complete for both recorded runs. The model service is shared, which is consistent with similar RSS peaks; two measurements cannot establish incremental per-call memory.
+Sources: `results/benchmarks/benchmark_1streams_20261120T114954283360Z.json` and `results/benchmarks/benchmark_2streams_20261120T115421062245Z.json`. Resource sampling was complete for both recorded runs. The model service is shared, which is consistent with similar RSS peaks; two measurements cannot establish incremental per-call memory.
 
 Two concurrent short streams completed, but sustainable real-time capacity was not demonstrated at one or two streams in these instrumented runs. Testing higher counts was stopped because CPU saturated and latency/backlog had already become excessive. This establishes a practical observed limit under the tested conditions, not the maximum possible capability after optimization.
 
@@ -87,9 +87,9 @@ The synthetic Indonesian sample uses the source's [published reference](https://
 | Whole-file C++ | 20.00% | 6.67% |
 | Four-second browser windows | 20.00% | 20.00% |
 
-Both scores normalize Unicode, case, punctuation, and symbols. Number-normalized scoring additionally equates only `14` and `empat belas`. The reference has 15 words; normalized whole-file output has one word error, while windowed output has three edits. WER details and normalization rules are saved in `results/indonesian_accuracy.json`. No general Indonesian accuracy claim follows from one synthetic clip.
+Both scores normalize Unicode, case, punctuation, and symbols. Number-normalized scoring additionally equates only `14` and `empat belas`. The reference has 15 words; normalized whole-file output has one word error, while windowed output has three edits. WER details and normalization rules are saved in `results/baselines/indonesian_accuracy.json`. No general Indonesian accuracy claim follows from one synthetic clip.
 
-Repeated Indonesian output also hallucinated unrelated English text in the 4–8 second window. A later diagnostic completed with first text at 33.18 seconds and finalization at 29.71 seconds; its first ASR request took 29.26 seconds. These limitations are preserved in `results/indonesian_stream_diagnostic.json`. Window splitting is a plausible contributor to some errors, not an established sole cause. English and Mandarin quantitative reference comparisons remain pending; model-generated text must not be used as independent ground truth.
+Repeated Indonesian output also hallucinated unrelated English text in the 4–8 second window. A later diagnostic completed with first text at 33.18 seconds and finalization at 29.71 seconds; its first ASR request took 29.26 seconds. These limitations are preserved in `results/baselines/indonesian_stream_diagnostic.json`. Window splitting is a plausible contributor to some errors, not an established sole cause. English and Mandarin quantitative reference comparisons remain pending; model-generated text must not be used as independent ground truth.
 
 ## Capacity estimates — not measured deployments
 
@@ -103,7 +103,7 @@ The required sizing scenario uses the worse measured elapsed-throughput budget: 
 | 500 | 6,472 | 12,944 | 809 |
 | 1,000 | 12,936 | 25,872 | 1,617 |
 
-These deliberately conservative throughput budgets are not efficient production sizing or validated real-time configurations. No such deployment was run. Adding aggregate servers does not automatically fix single-request latency. CPU equivalence, worker parallelism, sustained throughput, committed memory, and acceptable latency must be validated on target hardware. Formulas, assumptions, and exclusions are in [capacity_estimates.md](capacity_estimates.md) and can be regenerated with `python -m backend.estimate_capacity`.
+These deliberately conservative throughput budgets are not efficient production sizing or validated real-time configurations. No such deployment was run. Adding aggregate servers does not automatically fix single-request latency. CPU equivalence, worker parallelism, sustained throughput, committed memory, and acceptable latency must be validated on target hardware. Formulas, assumptions, and exclusions are in [capacity_estimates.md](capacity_estimates.md) and can be regenerated with `python -m scripts.evaluation.estimate_capacity`.
 
 ## Reliability, bottlenecks, and improvements
 

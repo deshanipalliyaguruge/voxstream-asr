@@ -1,6 +1,6 @@
 {
   "language": "Indonesian",
-  "audio_file": "samples/indonesian_16k.wav",
+  "audio_file": "samples/demo/indonesian_16k.wav",
   "audio_type": "synthetic speech",
   "source_url": "https://github.com/ARBO-TEAM/arboTTS#-audio-samples-listen-directly",
   "source_audio_url": "https://raw.githubusercontent.com/ARBO-TEAM/arboTTS/main/examples/audio/id_berita_pasar.wav",

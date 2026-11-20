@@ -35,12 +35,30 @@
     <section aria-labelledby="transcript-heading">
       <h2 id="transcript-heading">Live transcript</h2>
       <p id="transcript" dir="auto" role="log" aria-live="polite">Your transcript will appear here.</p>
-      <dl class="metrics">
-        <div><dt>First text</dt><dd id="first-text">—</dd></div>
-        <div><dt>Finalization</dt><dd id="finalization">—</dd></div>
-        <div><dt>Latest ASR request</dt><dd id="request-time">—</dd></div>
+      <h3>Transcription timing</h3>
+      <p class="note">Measured from when audio starts sending, rather than when you click Start.</p>
+      <dl class="metrics timing">
+        <div>
+          <dt>Time to first text<span>Until the first recognized words arrive.</span></dt>
+          <dd id="first-text">Waiting for text</dd>
+        </div>
+        <div class="total-time">
+          <dt>Total time to final transcript<span>From the first audio send until the complete transcript arrives. Includes audio sending and the extra wait below.</span></dt>
+          <dd id="total-time">Available when complete</dd>
+        </div>
+        <div>
+          <dt>Extra wait after audio ends<span>From finishing audio sending until the complete transcript arrives.</span></dt>
+          <dd id="finalization">Available when complete</dd>
+        </div>
       </dl>
-      <p class="note">First text and finalization are measured in your browser. Finalization starts when audio sending finishes. ASR request time is measured by the backend.</p>
+      <p class="note">These timings overlap. Do not add them together.</p>
+      <details class="processing-details">
+        <summary>Processing details</summary>
+        <dl class="metrics">
+          <div><dt>Latest ASR request</dt><dd id="request-time">—</dd></div>
+        </dl>
+        <p class="note">Time for the latest audio-window request to the model service, including waiting there. Measured by the backend.</p>
+      </details>
     </section>
   </main>
   <script type="module" src="app.js"></script>

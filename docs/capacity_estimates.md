@@ -60,10 +60,10 @@ The prototype was not tested at 50–1,000 calls. No percentile latency, high-av
 ## Reproduce
 
 ```powershell
-python -m backend.estimate_capacity
+python -m scripts.evaluation.estimate_capacity
 ```
 
 Inputs:
 
-- `results/benchmark_1streams_20261120T114954283360Z.json`
-- `results/benchmark_2streams_20261120T115421062245Z.json`
+- `results/benchmarks/benchmark_1streams_20261120T114954283360Z.json`
+- `results/benchmarks/benchmark_2streams_20261120T115421062245Z.json`

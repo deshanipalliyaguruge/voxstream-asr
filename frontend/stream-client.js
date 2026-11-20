@@ -81,10 +81,12 @@ export function streamPcm(audio, { signal, onEvent, onProgress, url = 'ws://127.
           onEvent({ ...event, client_first_text_ms: firstTextMs });
         } else if (event.type === 'complete') {
           if (endSentAt === undefined) throw new Error('The backend completed before audio sending finished.');
+          const completedAt = performance.now();
           const result = {
             ...event,
             client_first_text_ms: firstTextMs,
-            client_finalization_ms: performance.now() - endSentAt,
+            client_finalization_ms: completedAt - endSentAt,
+            client_total_ms: completedAt - firstSentAt,
           };
           onEvent(result);
           finish(null, result);

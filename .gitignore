@@ -21,3 +21,6 @@ docs/*.pdf
 
 # Generated output
 *.log
+
+# Local checkpoints used during repository cleanup
+.cleanup-backups/

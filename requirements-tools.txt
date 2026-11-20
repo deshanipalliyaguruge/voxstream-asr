@@ -1,0 +1,6 @@
+# Sample preparation, evaluation, benchmarking, and test clients.
+-r requirements.txt
+numpy==2.5.5
+scipy==1.18.1
+soundfile==0.14.0
+psutil==7.2.2

@@ -22,6 +22,15 @@ progress { display: block; width: 100%; height: 1rem; accent-color: #234f91; mar
 #progress-text, .note { color: #4d6078; font-size: .875rem; }
 #transcript { min-height: 5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .metrics > div { grid-template-columns: minmax(9rem, 1fr) 1fr; }
+h3 { font-size: 1.125rem; margin: 1.5rem 0 .25rem; }
+.timing > div { grid-template-columns: minmax(0, 1fr) minmax(8rem, auto); gap: 1.5rem; padding: .9rem 0; margin: 0; }
+.timing dt { color: #192b42; font-weight: 600; }
+.timing dt span { display: block; color: #4d6078; font-size: .875rem; font-weight: 400; margin-top: .2rem; }
+.timing dd { text-align: right; font-weight: 700; align-self: center; font-variant-numeric: tabular-nums; }
+.timing .total-time { border-top: 1px solid #dce4ef; border-bottom: 1px solid #dce4ef; }
+.processing-details { border-top: 1px solid #dce4ef; padding-top: 1rem; }
+.processing-details summary { cursor: pointer; color: #234f91; font-weight: 600; }
+@media (max-width: 480px) { .timing > div { grid-template-columns: 1fr; gap: .4rem; } .timing dd { text-align: left; } }
 #status { margin: 1.5rem 0 0; font-weight: 600; }
 #status[data-error="true"] { color: #ad2635; }
 dl { border-top: 1px solid #dce4ef; padding-top: 1rem; }

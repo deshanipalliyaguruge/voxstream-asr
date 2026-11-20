@@ -1,0 +1,5 @@
+# Optional Python baseline and GGUF conversion; not needed to run the UI/backend.
+# Install CPU PyTorch first as documented in README.md.
+-r requirements-tools.txt
+qwen-asr==0.0.6
+gguf==0.19.0

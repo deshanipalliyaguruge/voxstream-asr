@@ -5,8 +5,8 @@
 The following checks were executed successfully on 20 November 2026:
 
 ```powershell
-python -m unittest backend.test_streaming backend.test_accuracy backend.test_benchmark -v
-node --test tests/stream-client.test.mjs tests/wav.test.mjs
+python -m unittest tests.python.test_streaming tests.python.test_accuracy tests.python.test_benchmark -v
+node --test tests/javascript/stream-client.test.mjs tests/javascript/wav.test.mjs
 ```
 
 - Python: 13 tests passed (6 streaming/session tests, 5 accuracy tests, 2 benchmark-client tests).
@@ -30,7 +30,7 @@ node --test tests/stream-client.test.mjs tests/wav.test.mjs
 
 ## Manual browser checklist — record actual outcomes
 
-1. Select `samples/english.wav` (the original 48 kHz / 24-bit file). Expect a format error and a disabled Start button. Select `samples/english_16k.wav` afterward; expect successful validation and Start enabled.
+1. Select `samples/demo/english.wav` (the original 48 kHz / 24-bit file). Expect a format error and a disabled Start button. Select `samples/demo/english_16k.wav` afterward; expect successful validation and Start enabled.
 2. Start a prepared recording, then click Stop while sending. Expect progress to stop, partial text to remain if already received, and a stopped status. Start must become available again. An ASR request already executing in C++ may keep running; wait for it to finish before collecting performance measurements.
 3. With a session running, stop Uvicorn using Ctrl+C. Expect a connection error, not a successful completion status. Restart Uvicorn and verify a new session can connect.
 4. With no transcription active, stop the C++ service using Ctrl+C. Start a browser session and wait for its first window. Expect an ASR failure. Restart the C++ service with the documented command, wait for readiness, and verify recovery.

@@ -83,6 +83,7 @@ flowchart LR
 | Measurement | Boundary |
 | --- | --- |
 | Browser/client first text | First PCM send to receipt of the first nonempty transcript |
+| Browser total time to final transcript | First PCM send to receipt of `complete`; includes paced sending and finalization |
 | Backend first text | Receipt of first PCM chunk to completion of first nonempty model result |
 | Browser/client finalization | Sending `end` to receipt of `complete` |
 | Backend finalization | Receipt of `end` to finishing queued windows |

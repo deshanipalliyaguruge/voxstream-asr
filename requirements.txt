@@ -1,0 +1,5 @@
+# Python application service. C++ inference is built separately.
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+httpx==0.28.1
+websockets==17.4

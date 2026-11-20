@@ -55,9 +55,10 @@ startButton.addEventListener('click', async () => {
   transcript.textContent = '';
   document.querySelector('#progress').value = 0;
   document.querySelector('#progress-text').textContent = '0.00 seconds sent';
-  for (const id of ['first-text', 'finalization', 'request-time']) {
-    document.getElementById(id).textContent = '—';
-  }
+  document.querySelector('#first-text').textContent = 'Waiting for text';
+  document.querySelector('#total-time').textContent = 'Available when complete';
+  document.querySelector('#finalization').textContent = 'Available when complete';
+  document.querySelector('#request-time').textContent = '—';
   try {
     await streamPcm(selectedAudio, {
       signal: session.signal,
@@ -77,11 +78,17 @@ startButton.addEventListener('click', async () => {
           transcript.textContent = event.text || 'No speech recognized.';
           document.querySelector('#first-text').textContent = seconds(event.client_first_text_ms);
           document.querySelector('#finalization').textContent = seconds(event.client_finalization_ms);
+          document.querySelector('#total-time').textContent = seconds(event.client_total_ms);
+          if (event.client_first_text_ms == null) {
+            document.querySelector('#first-text').textContent = 'No speech recognized';
+          }
           status.textContent = 'Transcription complete.';
         }
       },
     });
   } catch (error) {
+    document.querySelector('#total-time').textContent = 'Not completed';
+    document.querySelector('#finalization').textContent = 'Not completed';
     status.dataset.error = String(error.name !== 'AbortError');
     status.textContent = error.name === 'AbortError'
       ? 'Stopped. Any transcript shown is partial.'
