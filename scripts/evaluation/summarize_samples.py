@@ -53,6 +53,10 @@ def main():
         summary.update({
             "source_run": f"results/evaluation/{name}",
             "audio_seconds": round(sum(r["sample"]["duration_seconds"] for r in records), 3),
+            "audio_duration_range_seconds": {
+                "min": min(r["sample"]["duration_seconds"] for r in records),
+                "max": max(r["sample"]["duration_seconds"] for r in records),
+            },
             "resource_sampled_seconds": round(duration, 3),
             "system_cpu_time_weighted_mean_percent": round(system_work / duration, 2),
             "system_cpu_sample_peak_percent": system_peak,
@@ -76,14 +80,16 @@ def main():
         "# Independent-sample evaluation results", "",
         report["scope"], "", "## Accuracy and latency", "",
         "All 60 selected clips completed; no failures or unattempted clips. The earlier one-clip English pilot is not pooled into these results.", "",
-        "| Language | Clips | Metric | Edits / reference units | Corpus error rate | Median first text | Median total completion | Median final wait |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| Language | Clips | Audio duration range | Accuracy (corpus) | First-text median | Total-completion median | Final-wait median |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for language, s in languages.items():
         lat = s["latency_completed_clips"]
-        lines.append(f"| {language.title()} | {s['completed']}/20 | {s['metric']} | {s['total_edits']} / {s['total_reference_units_scored']} | {s['corpus_error_rate_percent']:.2f}% | {lat['client_first_text_ms']['median']/1000:.2f} s | {lat['client_total_seconds']['median']:.2f} s | {lat['client_finalization_ms']['median']/1000:.2f} s |")
+        audio_range = s["audio_duration_range_seconds"]
+        lines.append(f"| {language.title()} | {s['completed']}/20 | {audio_range['min']:.2f}–{audio_range['max']:.2f} s | {s['metric']} {s['corpus_error_rate_percent']:.2f}% | {lat['client_first_text_ms']['median']/1000:.2f} s | {lat['client_total_seconds']['median']:.2f} s | {lat['client_finalization_ms']['median']/1000:.2f} s |")
     lines.extend([
         "", "First text and total completion start at the first PCM send. Final wait starts when `end` is sent. These periods overlap and must not be added together. Total time includes audio sending; longer recordings naturally increase it. Corpus rates use summed edits / summed reference units, not mean clip percentages. English/Indonesian WER and Mandarin CER cannot be compared as interchangeable percentages.", "",
+        "Audio duration range describes the individual recordings, not the total length of the dataset. Latency medians summarize the 20 per-clip measurements; they are not a single recording's duration. Subtracting separately calculated medians does not generally give the median difference. Individual audio durations and timings remain in the raw clip records.", "",
         "## CPU and memory", "",
         "| Language | App CPU weighted mean / peak | System CPU weighted mean / peak | App RSS weighted mean / peak (MiB) | ASR RSS peak (MiB) |",
         "| --- | --- | --- | --- | --- |",

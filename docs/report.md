@@ -42,11 +42,19 @@ Audio delivery is paced independently of incoming transcript events. First-text 
 
 Each language was evaluated in a separate sequential single-stream run using 20 distinct reference sentences from the pinned FLEURS test subset. All 60 completed with no failures. The earlier one-clip English pilot is excluded. Scores were recomputed from saved references/hypotheses and checked against the saved per-clip/run summaries.
 
-| Language | Clips | Corpus error rate | Median first text | Median total completion | Median final wait | Mean app CPU / peak app RSS |
+| Language | Clips | Audio duration range | Accuracy (corpus) | First-text median | Total-completion median | Final-wait median |
 | --- | --- | --- | --- | --- | --- | --- |
-| English | 20 | WER 10.00% (44 / 440 words) | 7.13 s | 13.05 s | 3.18 s | 27.54% / 1,057.29 MiB |
-| Mandarin | 20 | CER 12.59% (84 / 667 characters) | 7.06 s | 13.94 s | 2.86 s | 28.94% / 1,057.28 MiB |
-| Indonesian | 20 | WER 23.43% (93 / 397 words) | 7.19 s | 14.80 s | 3.30 s | 31.12% / 1,060.07 MiB |
+| English | 20 | 4.32–15.56 s | WER 10.00% | 7.13 s | 13.05 s | 3.18 s |
+| Mandarin | 20 | 5.04–18.44 s | CER 12.59% | 7.06 s | 13.94 s | 2.86 s |
+| Indonesian | 20 | 5.22–22.56 s | WER 23.43% | 7.19 s | 14.80 s | 3.30 s |
+
+Audio duration range refers to individual clips, not combined dataset duration. Total completion includes audio sending and the final wait. Each latency median summarizes 20 measured clips; it is not a single clip's duration. Separately calculated medians cannot generally be subtracted to recover median final wait. All individual durations/timings remain in raw records. Corpus scores use 44 / 440 word edits for English, 84 / 667 character edits for Mandarin, and 93 / 397 word edits for Indonesian.
+
+| Language | Mean application CPU | Peak application RSS |
+| --- | --- | --- |
+| English | 27.54% | 1,057.29 MiB |
+| Mandarin | 28.94% | 1,057.28 MiB |
+| Indonesian | 31.12% | 1,060.07 MiB |
 
 CPU means are weighted by raw sampling intervals over the measured sessions, with 100% representing all four logical CPUs. App RSS combines the backend/model service and is not committed memory. Corpus error rates use total edits / total reference units. No common cross-language score is reported because WER and CER measure different units. Normalization does not equate number words/digits or simplified/traditional variants.
 

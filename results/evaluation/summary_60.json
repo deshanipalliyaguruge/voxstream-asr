@@ -34,6 +34,10 @@
       },
       "source_run": "results/evaluation/fleurs_english_20261120T160132696180Z",
       "audio_seconds": 188.6,
+      "audio_duration_range_seconds": {
+        "min": 4.32,
+        "max": 15.56
+      },
       "resource_sampled_seconds": 264.853,
       "system_cpu_time_weighted_mean_percent": 61.9,
       "system_cpu_sample_peak_percent": 100.0,
@@ -75,6 +79,10 @@
       },
       "source_run": "results/evaluation/fleurs_mandarin_20261120T161549755155Z",
       "audio_seconds": 214.54,
+      "audio_duration_range_seconds": {
+        "min": 5.04,
+        "max": 18.44
+      },
       "resource_sampled_seconds": 276.505,
       "system_cpu_time_weighted_mean_percent": 54.32,
       "system_cpu_sample_peak_percent": 100.0,
@@ -116,6 +124,10 @@
       },
       "source_run": "results/evaluation/fleurs_indonesian_20261120T162915061589Z",
       "audio_seconds": 242.22,
+      "audio_duration_range_seconds": {
+        "min": 5.22,
+        "max": 22.56
+      },
       "resource_sampled_seconds": 312.356,
       "system_cpu_time_weighted_mean_percent": 53.66,
       "system_cpu_sample_peak_percent": 100.0,

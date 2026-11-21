@@ -6,13 +6,15 @@ Three sequential single-stream runs, 20 distinct FLEURS test sentences per langu
 
 All 60 selected clips completed; no failures or unattempted clips. The earlier one-clip English pilot is not pooled into these results.
 
-| Language | Clips | Metric | Edits / reference units | Corpus error rate | Median first text | Median total completion | Median final wait |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| English | 20/20 | WER | 44 / 440 | 10.00% | 7.13 s | 13.05 s | 3.18 s |
-| Mandarin | 20/20 | CER | 84 / 667 | 12.59% | 7.06 s | 13.94 s | 2.86 s |
-| Indonesian | 20/20 | WER | 93 / 397 | 23.43% | 7.19 s | 14.80 s | 3.30 s |
+| Language | Clips | Audio duration range | Accuracy (corpus) | First-text median | Total-completion median | Final-wait median |
+| --- | --- | --- | --- | --- | --- | --- |
+| English | 20/20 | 4.32–15.56 s | WER 10.00% | 7.13 s | 13.05 s | 3.18 s |
+| Mandarin | 20/20 | 5.04–18.44 s | CER 12.59% | 7.06 s | 13.94 s | 2.86 s |
+| Indonesian | 20/20 | 5.22–22.56 s | WER 23.43% | 7.19 s | 14.80 s | 3.30 s |
 
 First text and total completion start at the first PCM send. Final wait starts when `end` is sent. These periods overlap and must not be added together. Total time includes audio sending; longer recordings naturally increase it. Corpus rates use summed edits / summed reference units, not mean clip percentages. English/Indonesian WER and Mandarin CER cannot be compared as interchangeable percentages.
+
+Audio duration range describes the individual recordings, not the total length of the dataset. Latency medians summarize the 20 per-clip measurements; they are not a single recording's duration. Subtracting separately calculated medians does not generally give the median difference. Individual audio durations and timings remain in the raw clip records.
 
 ## CPU and memory
 
